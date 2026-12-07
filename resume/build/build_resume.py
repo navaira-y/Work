@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Build Navaira's resume variants (DOCX + Markdown + PDF) from one content source.
+"""Build Navaira's resume (DOCX + Markdown + PDF) from one content source.
+
+One resume, two lengths: RESUME is the one-page default, DETAILED is the same
+resume with the supporting projects expanded. Both carry the same header,
+summary and claims.
 
 Usage:
     python3 -m venv .venv && .venv/bin/pip install python-docx reportlab
@@ -68,126 +72,133 @@ AI_LINKS = [
     ("ai.clauseandcode.com", "https://ai.clauseandcode.com"),
 ]
 
-SKILLS_MASTER = [
+TITLE = "Full-Stack Product Engineer  |  TypeScript · React · Next.js · Node.js · PostgreSQL"
+META = "Wah Cantt, Pakistan  |  Open to remote (UTC+5) or UAE relocation  |  Available for full-time"
+SUMMARY = (
+    "Full-stack product engineer with 4+ years taking web and mobile products from empty repository to "
+    "production. Shipped 20+ client products end to end. Most recently took a UAE company-setup portal "
+    "from front-end prototype to deployed product: Next.js entry app, Supabase data layer, row-level "
+    "security, subscriptions and MFA."
+)
+EDUCATION = "BSc Computer Science, COMSATS University, Islamabad — expected December 2026"
+
+BOASIS_ENTRY = {
+    "t": "entry", "bold": "Boasis Portal",
+    "rest": " — production platform for a UAE company-setup portal (Clause & Code client)",
+    "right": "Sep – Nov 2026",
+}
+BOASIS_STACK = "Stack: Next.js 15, TypeScript, React, Supabase (Postgres, RLS, Auth), Docker, Railway, Vitest, Playwright"
+
+SKILLS_SHORT = [
     ("Languages", "TypeScript, JavaScript, SQL, HTML5, CSS3"),
     ("Frontend and mobile", "React, Next.js, React Native (Expo), Tailwind CSS, React Query, three.js / React Three Fiber, GSAP"),
-    ("Backend", "Node.js, Express, REST APIs, PostgreSQL, Supabase, Zod, JWT and session auth"),
+    ("Backend", "Node.js, Express, REST APIs, PostgreSQL (schema design, row-level security), Supabase, Zod, JWT and session auth"),
     ("Testing and CI", "Vitest, Playwright, Node test runner, GitHub Actions"),
-    ("Infrastructure", "Vercel, Linux VPS, Git, Core Web Vitals, prerendering, internationalisation (RTL)"),
+    ("Infrastructure", "Docker, Railway, Vercel, Linux VPS, Git, Core Web Vitals, prerendering, internationalisation (RTL)"),
 ]
 
-SKILLS_GCC = [
+SKILLS_LONG = [
     ("Languages", "TypeScript, JavaScript, SQL, HTML5, CSS3"),
     ("Frontend", "React, Next.js, Tailwind CSS, React Query, three.js / React Three Fiber, GSAP"),
-    ("Backend", "Node.js, Express, REST APIs, PostgreSQL, Supabase, Zod, JWT and session auth"),
+    ("Backend", "Node.js, Express, REST APIs, PostgreSQL (schema design, row-level security), Supabase, Zod, JWT and session auth"),
     ("Mobile", "React Native (Expo)"),
     ("Testing and CI", "Vitest, Playwright, Node test runner, GitHub Actions"),
-    ("Infrastructure", "Vercel, Linux VPS, Git, Core Web Vitals, prerendering, internationalisation (RTL)"),
+    ("Infrastructure", "Docker, Railway, Vercel, Linux VPS, Git, Core Web Vitals, prerendering, internationalisation (RTL)"),
     ("Domain", "UAE company setup and licensing, AED pricing, Arabic RTL, structured data for search and AI assistants"),
 ]
 
-EDUCATION = "BSc Computer Science, COMSATS University, Islamabad — expected December 2026"
+EXPERIENCE_SHORT = [
+    {"t": "section", "text": "Experience"},
+    {"t": "entry", "bold": "Clause & Code", "rest": " — Full Stack Developer (Contract)",
+     "right": "Nov 2024 – Jul 2026"},
+    {"t": "bullet", "text": "Built the consultancy's production site in React 18 and TypeScript: a diagnostic quiz that turns a visitor's answers into a written fix plan, a booking flow and a three.js character."},
+    {"t": "bullet", "text": "Wrote the prerender pipeline that makes the single-page app readable without JavaScript: per-route HTML with its own title, canonical, Open Graph tags and JSON-LD, plus sitemap.xml, robots.txt and llms.txt."},
+    {"t": "bullet", "text": "Built the Node/Express server behind it: input validation, IP rate limiting, 16 KB body caps and security headers."},
+    {"t": "bullet", "text": "Shipped an EN/FR/AR landing page with RTL support and a custom i18n layer, working with two other developers."},
 
-MASTER = {
-    "filename": "Navaira-Resume-Master",
+    {"t": "entry", "bold": "Freelance Full Stack Developer", "rest": "",
+     "right": "May 2022 – Dec 2025"},
+    {"t": "bullet", "text": "Delivered 20+ client products end to end as the sole engineer: discovery, database schema, API, authentication, payments and third-party integrations, deployment and post-launch maintenance."},
+    {"t": "bullet", "text": "Built two React Native (Expo) apps from scratch, including a rewards platform where 8+ businesses funded survey and ad campaigns and users redeemed points for cash."},
+    {"t": "bullet", "text": "Improved Core Web Vitals and organic search through asset optimisation, server configuration and on-page SEO; most client sites were ranking for target keywords within 1–2 months of launch."},
+]
+
+EXPERIENCE_LONG = [
+    {"t": "section", "text": "Experience"},
+    {"t": "entry", "bold": "Clause & Code", "rest": " — Full Stack Developer (Contract)",
+     "right": "Nov 2024 – Jul 2026", "sub": "Remote — UAE-based consultancy"},
+    {"t": "bullet", "text": "Built the consultancy's production site in React 18 and TypeScript: a diagnostic quiz that turns a visitor's answers into a written fix plan, a booking flow and a three.js character."},
+    {"t": "bullet", "text": "Wrote the prerender pipeline that makes the single-page app readable without JavaScript: per-route HTML with its own title, canonical, Open Graph tags and JSON-LD, plus sitemap.xml, robots.txt and llms.txt."},
+    {"t": "bullet", "text": "Built the Node/Express server behind it: input validation, IP rate limiting, 16 KB body caps and security headers."},
+    {"t": "bullet", "text": "Shipped an EN/FR/AR landing page with RTL support, a custom i18n layer and FAQ structured data, working with two other developers."},
+    {"t": "bullet", "text": "Built a React Native (Expo) data-collection screen for a client survey app, working inside the client's sprint cycle with code reviews and client demos."},
+    {"t": "bullet", "text": "Handled the URL layer for search: canonical tags per page, www-to-non-www redirects and legacy path handling, so cached links keep resolving."},
+
+    {"t": "entry", "bold": "Freelance Full Stack Developer", "rest": "",
+     "right": "May 2022 – Dec 2025", "sub": "Remote — 20+ clients across e-commerce, services and corporate sectors"},
+    {"t": "bullet", "text": "Delivered 20+ client products end to end as the sole engineer: discovery, database schema, API, authentication, payments and third-party integrations, deployment and post-launch maintenance."},
+    {"t": "bullet", "text": "Built two React Native (Expo) apps from scratch, including a rewards platform where 8+ businesses funded survey and ad campaigns and users redeemed points for cash."},
+    {"t": "bullet", "text": "Integrated booking systems, payment gateways and CRM connectors where off-the-shelf tools did not cover the requirement."},
+    {"t": "bullet", "text": "Improved Core Web Vitals and organic search through asset optimisation, server configuration and on-page SEO; most client sites were ranking for target keywords within 1–2 months of launch."},
+]
+
+LAHA = [
+    {"t": "entry", "bold": "Laha Space", "rest": " — production teaching platform, seven-stage vetting pipeline",
+     "right": "2026"},
+    {"t": "links", "items": LAHA_LINKS},
+    {"t": "bullet", "text": "Built the platform end to end: public listing and booking, teacher applications with document upload, a browser voice-note recorder for community onboarding and a 31-route admin panel that runs the vetting pipeline."},
+    {"t": "bullet", "text": "Wrote the availability engine that generates bookable slots from each teacher's weekly hours, drops cancelled bookings and returns a 409 when a slot is taken mid-checkout."},
+    {"t": "bullet", "text": "Hardened it for production: Postgres-backed sessions, Helmet, three rate limiters, admin-only media routes and four transactional email flows."},
+    {"t": "stack", "text": "Stack: Node.js, Express, EJS, PostgreSQL, Supabase, Resend"},
+]
+
+RESUME = {
+    "filename": "Navaira-Resume",
     "page": "letter",
     "margins": (0.35, 0.35, 0.5, 0.5),
     "body_pt": 9.5,
-    "title": "Full-Stack Product Engineer  |  TypeScript · React · Node.js · PostgreSQL",
-    "meta": "Wah Cantt, Pakistan  |  Open to remote (UTC+5)  |  Available for full-time",
-    "summary": (
-        "Full-stack product engineer with 4+ years taking web and mobile products from empty repository to "
-        "production. Shipped 20+ client products end to end, then built internal systems for UAE client teams. "
-        "Most recently built the portal and AI advisory service for a UAE company-setup startup: a six-package "
-        "TypeScript monorepo with a rules engine for 49 licensing authorities, 406 tests and CI on every PR."
-    ),
-    "blocks": [
-        {"t": "section", "text": "Experience"},
-        {"t": "entry", "bold": "Clause & Code", "rest": " — Full Stack Developer (Contract)",
-         "right": "Nov 2024 – Present"},
-        {"t": "bullet", "text": "Built the consultancy's production site in React 18 and TypeScript: a diagnostic quiz that turns a visitor's answers into a written fix plan, a booking flow and a three.js character."},
-        {"t": "bullet", "text": "Wrote the prerender pipeline that makes the single-page app readable without JavaScript: per-route HTML with its own title, canonical, Open Graph tags and JSON-LD, plus sitemap.xml, robots.txt and llms.txt."},
-        {"t": "bullet", "text": "Built the Node/Express server behind it: input validation, IP rate limiting, 16 KB body caps and security headers."},
-        {"t": "bullet", "text": "Shipped an EN/FR/AR landing page with RTL support and a custom i18n layer, working with two other developers."},
-
-        {"t": "entry", "bold": "Freelance Full Stack Developer", "rest": "",
-         "right": "May 2022 – Dec 2025"},
-        {"t": "bullet", "text": "Delivered 20+ client products end to end as the sole engineer: discovery, database schema, API, authentication, payments and third-party integrations, deployment and post-launch maintenance."},
-        {"t": "bullet", "text": "Built two React Native (Expo) apps from scratch, including a rewards platform where 8+ businesses funded survey and ad campaigns and users redeemed points for cash."},
-        {"t": "bullet", "text": "Improved Core Web Vitals and organic search through asset optimisation, server configuration and on-page SEO; most client sites were ranking for target keywords within 1–2 months of launch."},
-
+    "title": TITLE,
+    "meta": META,
+    "summary": SUMMARY,
+    "blocks": EXPERIENCE_SHORT + [
         {"t": "section", "text": "Selected Projects"},
-        {"t": "entry", "bold": "Boasis Portal", "rest": " — setup and management portal, UAE company-setup startup (Clause & Code client)",
-         "right": "Sep – Nov 2026"},
+        BOASIS_ENTRY,
         {"t": "links", "items": BOASIS_LINKS},
-        {"t": "bullet", "text": "Architected a six-package npm workspace (portal, server, schema, rules, content, assistant) so regulatory logic, content and UI change independently: 42,000 lines of strictly typed TypeScript across 40 screens."},
-        {"t": "bullet", "text": "Built a rules engine and content pipeline covering 49 UAE licensing authorities (DMCC, DIFC, ADGM, RAKEZ, JAFZA and others), where every fee, deadline and requirement is a sourced data file rather than application code."},
-        {"t": "bullet", "text": "Added 406 tests (392 unit, 14 end-to-end) and a CI pipeline that gates every pull request on typecheck, lint, test and build; implemented the assistant seam so an AI layer reads the same typed facts the screens render."},
-        {"t": "bullet", "text": "Built and deployed Boasis Brain, the retrieval-augmented generation service: vector search over a UAE licensing knowledge base using pgvector and Voyage AI embeddings, with Claude generating the answers."},
-        {"t": "stack", "text": "Stack: TypeScript, React, Vite, React Query, Zod, NestJS, Vitest, Playwright, GitHub Actions"},
-
-        {"t": "entry", "bold": "Laha Space", "rest": " — production teaching platform, seven-stage vetting pipeline",
-         "right": "2026"},
-        {"t": "links", "items": LAHA_LINKS},
-        {"t": "bullet", "text": "Built the platform end to end: public listing and booking, teacher applications with document upload, a browser voice-note recorder for community onboarding and a 31-route admin panel that runs the vetting pipeline."},
-        {"t": "bullet", "text": "Wrote the availability engine that generates bookable slots from each teacher's weekly hours, drops cancelled bookings and returns a 409 when a slot is taken mid-checkout."},
-        {"t": "bullet", "text": "Hardened it for production: Postgres-backed sessions, Helmet, three rate limiters, admin-only media routes and four transactional email flows."},
-        {"t": "stack", "text": "Stack: Node.js, Express, EJS, PostgreSQL, Supabase, Resend"},
-
-        {"t": "para", "text": "Also: ISHUB Expert League, a sealed-bid platform (github.com/navaira-y/ishub-expert)  ·  three.js and GSAP sites"},
-
+        {"t": "bullet", "text": "Took a 40-screen front-end prototype from the client's team and made it a product: built the Next.js 15 entry app (email-code signup, session middleware, activation gate) and the Supabase data layer the prototype was missing."},
+        {"t": "bullet", "text": "Designed the database in 13 migrations — 25 tables with row-level security on all of them, so a bug in an API route cannot leak one company's data to another."},
+        {"t": "bullet", "text": "Built the subscription lifecycle: free-year activation, 30/14/7/1-day renewal reminders recorded idempotently, and expiry that locks the portal until the account pays."},
+        {"t": "bullet", "text": "Added TOTP multi-factor authentication enforced in the database, a content security policy, rate limiting and a health endpoint; 747 tests pass and the app ships as a Docker image on Railway."},
+        {"t": "stack", "text": BOASIS_STACK},
+    ] + LAHA + [
+        {"t": "para", "text": "Also: Boasis Brain, a retrieval-augmented advisory service  ·  ISHUB Expert League, a sealed-bid platform (github.com/navaira-y/ishub-expert)  ·  three.js and GSAP sites"},
         {"t": "section", "text": "Skills"},
-        {"t": "skills", "rows": SKILLS_MASTER},
-
+        {"t": "skills", "rows": SKILLS_SHORT},
         {"t": "section", "text": "Education"},
         {"t": "para", "text": EDUCATION},
     ],
 }
 
-GCC = {
-    "filename": "Navaira-Resume-GCC",
-    "page": "a4",
-    "margins": (0.55, 0.55, 0.6, 0.6),
+DETAILED = {
+    "filename": "Navaira-Resume-Detailed",
+    "page": "letter",
+    "margins": (0.5, 0.5, 0.6, 0.6),
     "body_pt": 10,
-    "title": "Full-Stack Product Engineer  |  TypeScript · React · Node.js · PostgreSQL",
-    "meta": "Wah Cantt, Pakistan  |  Available for full-time  |  Open to UAE relocation",
-    "summary": (
-        "Full-stack product engineer with 4+ years taking web and mobile products from empty repository to "
-        "production, including two years building systems for UAE clients. Shipped 20+ client products end to "
-        "end, then built internal tools, booking flows and admin systems for UAE teams at a UAE consultancy. "
-        "Most recently built the portal and AI advisory service for a UAE company-setup startup: a six-package "
-        "TypeScript monorepo whose rules engine covers 49 licensing authorities, with 406 automated tests and "
-        "CI gates on every pull request."
-    ),
-    "blocks": [
-        {"t": "section", "text": "Experience"},
-        {"t": "entry", "bold": "Clause & Code", "rest": " — Full Stack Developer (Contract)",
-         "right": "Nov 2024 – Present", "sub": "Remote — UAE-based consultancy"},
-        {"t": "bullet", "text": "Built the consultancy's production site in React 18 and TypeScript: a diagnostic quiz that turns a visitor's answers into a written fix plan, a booking flow and a three.js character."},
-        {"t": "bullet", "text": "Wrote the prerender pipeline that makes the single-page app readable without JavaScript: per-route HTML with its own title, canonical, Open Graph tags and JSON-LD, plus sitemap.xml, robots.txt and llms.txt."},
-        {"t": "bullet", "text": "Built the Node/Express server behind it: input validation, IP rate limiting, 16 KB body caps and security headers."},
-        {"t": "bullet", "text": "Shipped an EN/FR/AR landing page with RTL support, a custom i18n layer and FAQ structured data, working with two other developers."},
-        {"t": "bullet", "text": "Built a React Native (Expo) data-collection screen for a client survey app, working inside the client's sprint cycle with code reviews and client demos."},
-        {"t": "bullet", "text": "Handled the URL layer for search: canonical tags per page, www-to-non-www redirects and legacy path handling, so cached links keep resolving."},
-
-        {"t": "entry", "bold": "Freelance Full Stack Developer", "rest": "",
-         "right": "May 2022 – Dec 2025", "sub": "Remote — 20+ clients across e-commerce, services and corporate sectors"},
-        {"t": "bullet", "text": "Delivered 20+ client products end to end as the sole engineer: discovery, database schema, API, authentication, payments and third-party integrations, deployment and post-launch maintenance."},
-        {"t": "bullet", "text": "Built two React Native (Expo) apps from scratch, including a rewards platform where 8+ businesses funded survey and ad campaigns and users redeemed points for cash."},
-        {"t": "bullet", "text": "Integrated booking systems, payment gateways and CRM connectors where off-the-shelf tools did not cover the requirement."},
-        {"t": "bullet", "text": "Improved Core Web Vitals and organic search through asset optimisation, server configuration and on-page SEO; most client sites were ranking for target keywords within 1–2 months of launch."},
-
+    "title": TITLE,
+    "meta": META,
+    "summary": SUMMARY,
+    "blocks": EXPERIENCE_LONG + [
         {"t": "section", "text": "Selected Projects"},
-        {"t": "entry", "bold": "Boasis Portal", "rest": " — setup and management portal, UAE company-setup startup (Clause & Code client)",
-         "right": "Sep – Nov 2026"},
+        BOASIS_ENTRY,
         {"t": "links", "items": BOASIS_LINKS},
-        {"t": "bullet", "text": "Architected a six-package npm workspace (portal, server, schema, rules, content, assistant) so regulatory logic, content and UI change independently: 42,000 lines of strictly typed TypeScript across 40 screens."},
-        {"t": "bullet", "text": "Built a rules engine and content pipeline covering 49 UAE licensing authorities (DMCC, DIFC, ADGM, RAKEZ, JAFZA and others): each authority is one typed shape (licence fees and validity, premises and visa quota, people and passport rules, playbooks) parsed through the shared schema at load, so adding an authority is a content change and a malformed file throws instead of rendering."},
-        {"t": "bullet", "text": "Added 406 tests (392 unit, 14 end-to-end across six Playwright specs) and a CI pipeline that runs typecheck, lint, test and build on every pull request."},
-        {"t": "bullet", "text": "Implemented the assistant seam so an AI layer reads the same typed facts the screens render."},
-        {"t": "bullet", "text": "Built it as an installable PWA with relative asset paths and hash routing, so the same build can be served from any path or wrapped as a phone app without a rewrite rule."},
-        {"t": "bullet", "text": "Every screen works in light and dark at phone and desktop widths and uses logical CSS properties throughout, so Arabic RTL costs nothing later."},
-        {"t": "stack", "text": "Stack: TypeScript, React, Vite, React Query, Zod, NestJS, Vitest, Playwright, GitHub Actions"},
+        {"t": "bullet", "text": "Took a 40-screen front-end prototype from the client's team and made it a product: built the Next.js 15 entry app (email-code signup, session middleware, activation gate) and served the existing React portal behind it."},
+        {"t": "bullet", "text": "Wrote the Supabase data layer the prototype was missing — every repository the screens expect, with per-field history and one audit row per write."},
+        {"t": "bullet", "text": "Designed the schema in 13 migrations: 25 tables with row-level security on all of them, company rows scoped to their owner, and a unique constraint that makes a duplicate licence number impossible."},
+        {"t": "bullet", "text": "Fixed a race in company creation: a count check alone let two simultaneous requests both pass, so a private lock row now serialises inserts, including direct REST and service-role writes."},
+        {"t": "bullet", "text": "Built the subscription lifecycle: free-year activation, 30/14/7/1-day reminders recorded idempotently in a reminder ledger, and expiry that locks the portal and routes the account to payment."},
+        {"t": "bullet", "text": "Added TOTP multi-factor authentication enforced below the UI — a restrictive policy on 19 tables requires a second factor once one is enrolled — plus a content security policy, rate limiting and a health/diagnostics endpoint."},
+        {"t": "bullet", "text": "Containerised the app and deployed it on Railway with Supabase; 747 unit and integration tests pass, and typecheck, lint, tests and build gate every pull request."},
+        {"t": "bullet", "text": "Wrote the architecture notes, an append-only decision log and the deploy runbook."},
+        {"t": "stack", "text": BOASIS_STACK},
 
         {"t": "entry", "bold": "Boasis Brain", "rest": " — retrieval-augmented advisory service for UAE licensing",
          "right": "2026"},
@@ -195,16 +206,8 @@ GCC = {
         {"t": "bullet", "text": "Built and deployed the RAG service: vector search over a UAE licensing knowledge base using Supabase pgvector and Voyage AI embeddings, with Claude generating the answers."},
         {"t": "bullet", "text": "Runs as a Node.js/Express service on a Hostinger VPS, behind authentication."},
         {"t": "stack", "text": "Stack: Node.js, Express, Supabase (pgvector), Voyage AI, Claude API"},
-
-        {"t": "entry", "bold": "Laha Space", "rest": " — production teaching platform, seven-stage vetting pipeline",
-         "right": "2026"},
-        {"t": "links", "items": LAHA_LINKS},
-        {"t": "bullet", "text": "Built the platform end to end: public listing and booking, teacher applications with document upload, a browser voice-note recorder for community onboarding and a 31-route admin panel that runs the vetting pipeline."},
-        {"t": "bullet", "text": "Modelled the vetting pipeline as staged applicant records with per-stage notes and protected document storage, so the team can see where every applicant is and why."},
-        {"t": "bullet", "text": "Wrote the availability engine that generates bookable slots from each teacher's weekly hours, drops cancelled bookings and returns a 409 when a slot is taken mid-checkout."},
-        {"t": "bullet", "text": "Hardened it for production: Postgres-backed sessions, Helmet, three rate limiters, admin-only media routes and four transactional email flows."},
+    ] + LAHA + [
         {"t": "bullet", "text": "Kept the public pages server-rendered with no client framework, so listing and booking stay fast on mobile connections without a SPA bundle."},
-        {"t": "stack", "text": "Stack: Node.js, Express, EJS, PostgreSQL, Supabase, Resend"},
 
         {"t": "entry", "bold": "ISHUB Expert League", "rest": " — sealed-bid platform for a UAE expert network",
          "right": "2026"},
@@ -229,8 +232,7 @@ GCC = {
         {"t": "bullet", "text": "Scroll-driven React, three.js and GSAP sites, including a canvas video that scrubs frame by frame with scroll position."},
 
         {"t": "section", "text": "Skills"},
-        {"t": "skills", "rows": SKILLS_GCC},
-
+        {"t": "skills", "rows": SKILLS_LONG},
         {"t": "section", "text": "Education"},
         {"t": "para", "text": EDUCATION},
     ],
@@ -551,7 +553,24 @@ class Renderer:
         self.c.setLineWidth(0.5)
         self.c.line(self.ml, self.y + 1.5, self.ml + self.width, self.y + 1.5)
 
-    def entry(self, bold, rest, right, sub=None):
+    def follow_height(self, blocks, j):
+        """Height of the small blocks that must stay on the page with an entry heading."""
+        h = 0.0
+        size = self.spec["body_pt"]
+        for k in range(j, min(j + 3, len(blocks))):
+            b = blocks[k]
+            t = b["t"]
+            if t == "bullet":
+                lines = wrap_rich([(b["text"], "Carlito", size, PDF_INK, None)],
+                                  self.width - BULLET_INDENT)
+                return h + len(lines) * size * LH + 1.5
+            if t in ("links", "note", "stack"):
+                h += 9 * LH + 2
+                continue
+            return h + 12
+        return h
+
+    def entry(self, bold, rest, right, sub=None, keep=26):
         size = self.spec["body_pt"]
         date_w = sw(right, "Carlito-Bold", size)
         segs = [(bold, "Carlito-Bold", size, PDF_INK, None)]
@@ -561,7 +580,7 @@ class Renderer:
         height = 3 + len(lines) * size * LH + 1
         if sub:
             height += 9 * LH + 1
-        self.ensure(height + 26)
+        self.ensure(height + keep + 2)
         self.y -= 3
         for i, line in enumerate(lines):
             self.y = self.draw_line(self.y, self.ml, line)
@@ -625,12 +644,13 @@ class Renderer:
         self.para([(spec["summary"], "Carlito", body, PDF_INK, None)],
                   space_before=5, space_after=1)
 
-        for b in spec["blocks"]:
+        for idx, b in enumerate(spec["blocks"]):
             k = b["t"]
             if k == "section":
                 self.section(b["text"])
             elif k == "entry":
-                self.entry(b["bold"], b.get("rest", ""), b["right"], b.get("sub"))
+                self.entry(b["bold"], b.get("rest", ""), b["right"], b.get("sub"),
+                           keep=self.follow_height(spec["blocks"], idx + 1))
             elif k == "links":
                 self.links(b["items"])
             elif k == "note":
@@ -651,7 +671,7 @@ class Renderer:
 
 if __name__ == "__main__":
     register_fonts()
-    for spec in (MASTER, GCC):
+    for spec in (RESUME, DETAILED):
         print(build_docx(spec))
         print(build_md(spec))
         path, pages = Renderer(spec).build()

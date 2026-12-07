@@ -1,5 +1,7 @@
 # Positioning & Resume Audit — Navaira Y
 
+> **Update, 7 December 2026.** The Boasis evidence in this audit was read from the `main` branch only. The production work is on `arena/32c63c62-boasis-por` and `portal-local-review`; the resume lines that credited Navaira with the front end and rules engine have been corrected. See `02-rewrite-notes.md`, section 1.
+
 **Date:** 2 December 2026
 **Evidence base:** `Navaira-Resume.docx` (2 pages, 765 words), all 18 public repos on `github.com/navaira-y`, and the live sites `lahaspace.com`, `ishub.ae`, `boasis.ae`.
 

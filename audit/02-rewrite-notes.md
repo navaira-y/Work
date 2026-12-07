@@ -1,43 +1,66 @@
 # Rewrite Notes — what changed, and what is still open
 
-**Date:** 2 December 2026
-**Files:** `resume/Navaira-Resume-Master.{pdf,docx,md}` (1 page, remote US/EU) and `resume/Navaira-Resume-GCC.{pdf,docx,md}` (2 pages, UAE/GCC). Your original `Navaira-Resume.docx` is untouched.
+**Updated:** 7 December 2026
+**Files:** `resume/Navaira-Resume.{pdf,docx,md}` (1 page — the resume you send) and `resume/Navaira-Resume-Detailed.{pdf,docx,md}` (2 pages — the same resume, uncut). Your original `Navaira-Resume.docx` is untouched.
 
 ---
 
-## 1. What changed
+## 0. What changed on 7 December
 
 | Change | Why |
 |---|---|
-| Title is now **Full-Stack Product Engineer** everywhere | "Full Stack Developer" is the lowest-signal title; "Product Engineer" matches what your record proves |
-| Summary rewritten around ownership and proof | It was a stack list plus hosting panels (cPanel, Hostinger) |
-| Boasis Portal added as the lead project | It is your strongest engineering artefact and was missing entirely |
-| "Boasis Brain — RAG, deploying soon" rewritten as a deployed service | It is live at `brain.boasis.ae` behind authentication. No link on the resume, because a locked URL reads as a dead link |
-| Boasis Portal marked **(Clause & Code client)**, dated **Sep – Nov 2026** | It is client work through the consultancy, and you said the code is complete |
-| ISHUB note changed to **"not publicly deployed"** | It is not live anywhere; `ishub.ae` is the client's marketing site |
-| Education now reads **expected December 2026** | You graduate on the 31st. After that, change it to just "2026" |
-| "ai.clauseandcode.com — booking platform" corrected | It is a landing page with i18n, built with two other developers |
-| "Real-time bidding" removed | `ishub-expert` is a sealed-bid workflow with no real-time layer |
-| Timeline fixed | Clause & Code is "Contract, Nov 2024 – Present", plus an explicit "Available for full-time" line |
-| Seven projects cut to three plus a line (master) | Every remaining project has a repo and a live URL |
-| Skills pruned to what the code supports | See section 4 |
-| Every bullet rewritten as scope + decision + effect | The old bullets were job descriptions |
+| Two regional variants replaced by **one resume** plus a longer version of the same resume | You asked for one resume. The positioning is identical; only the length differs. The header reads "Open to remote (UTC+5) or UAE relocation", so the same file works for both markets. |
+| **Boasis Portal rewritten** around what you actually built | The evidence is in section 1. The old wording credited you with the front end and rules engine; those came from the client's team. |
+| Clause & Code dated **Nov 2024 – Jul 2026** | You said the role is finished. It was still showing "Present". |
+| Title line now includes **Next.js** | `apps/web` in the portal is Next.js 15 — 9,607 lines. No longer a claim on your word alone. |
+| Skills gained **Docker, Railway, row-level security** | All three are in the portal repo. |
+| Boasis Brain moved to the "Also:" line on the one-pager | Its stack cannot be verified from any repo (section 3). |
 
-The master is one page at 9.5 pt. The GCC variant is two pages and carries the extra detail a UAE employer will ask about: the authority data model, the PWA and RTL decisions, Boasis Brain as its own entry, the ISHUB and i18n projects, and the mobile apps.
+## 1. Boasis: what the code shows, and who built what
+
+I was wrong on 2 December. I read only the `main` branch, where the portal is a front-end prototype with demo data and a mock login, and I wrote that the repo contains no backend. The backend is on two other branches. Here is the whole picture.
+
+| Branch | Commits | Files | What it is |
+|---|---|---|---|
+| `main` | 2 (2 Oct, 16 Oct) | 443 | The team's hand-off: React + Vite portal, about 40 screens, rules engine, 406 tests, demo data, mock login. The second commit adds only the two spec PDFs. |
+| `arena/32c63c62-boasis-por` | 19 on top of `main` | 577 | The production layer (below). |
+| `portal-local-review` | 20 on top of `main` | 577 | The same, plus a lockfile conflict fix on 11 Nov. |
+
+The repository's own decision log (`docs/DECISIONS.md`, 3 October) settles the authorship question: *"Other team's Vite interior imported onto the branch UNTOUCHED … ~40 screens but mock-data only … we implement the Supabase data layer they left unwritten."*
+
+**So, plainly:**
+
+- **You are right** that you built the backend and the functionality. The Next.js entry app, the Supabase data layer, the database, auth, billing, MFA and the deployment are yours.
+- **You are wrong** that the team commit is "just the html… basic info". It is 441 files: 179 `.ts` and 95 `.tsx`, a rules engine, and 406 passing tests. It is a front-end prototype, not HTML.
+
+The resume now says exactly that: you took a front-end prototype and made it a product.
 
 ## 2. Every number on the resume, and where it comes from
 
 Nothing below is invented. If you are asked, this is the answer.
 
+**Boasis Portal** — all checked on `portal-local-review`, 7 December 2026:
+
+| Claim | Source |
+|---|---|
+| 40-screen front-end prototype | 38 routes in `apps/portal/src/app/router.tsx`; the decision log says "~40 screens" |
+| Next.js 15 entry app | `apps/web/package.json`; 9,607 lines in 78 files |
+| Email-code signup, session middleware, activation gate | `apps/web/app/(auth)/signup/`, `apps/web/middleware.ts`, `lib/gate.ts`, `lib/access.ts`, `lib/activation.ts` |
+| 13 migrations, 25 tables, row-level security on all 25 | `supabase/migrations/0001` to `0013`; counted `create table` and `alter table … enable row level security` |
+| Duplicate licence number impossible | `companies_no_duplicates unique (authority_id, licence_number)` in `0001`; unique index in `0004` |
+| Race in company creation fixed with a lock row | `0012_company_creation_guard.sql` — `company_creation_locks` serialises inserts, including direct REST and service-role writes |
+| 30/14/7/1-day reminders, recorded idempotently | `RENEWAL_THRESHOLDS = [30, 14, 7, 1]` in `apps/web/lib/renewals.ts`; `subscription_reminders` ledger |
+| TOTP MFA, restrictive policy on 19 tables | `0013_authenticator_mfa.sql` — `mfa_session_allowed()` requires `aal2` once a factor is verified |
+| Content security policy, rate limiting, health/diagnostics | `lib/csp.ts`, `lib/rate-limit.ts`, `app/api/health/route.ts`, `lib/diagnose.ts` |
+| 747 tests pass | Ran `npm test`: 71 files, 747 tests, all green |
+| Docker image on Railway | `Dockerfile`, `railway.json`, `docs/DEPLOY.md` |
+| Architecture notes, decision log, runbook | `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`, `docs/DEPLOY.md` |
+
+**Everything else:**
+
 | Claim | Source |
 |---|---|
 | 4+ years | May 2022 to present |
-| Six-package monorepo | `boasis-por/package.json` workspaces |
-| 42,000 lines of strictly typed TypeScript | 42,551 lines across 272 `.ts`/`.tsx` files in `apps/` and `packages/` |
-| 40 screens | 26 top-level + 14 onboarding screen files |
-| 49 licensing authorities | 49 JSON files in `content/authorities/` (DMCC, DIFC, ADGM, RAKEZ, JAFZA and others) |
-| 406 tests (392 unit, 14 end-to-end) | Counted across 49 test files and 6 Playwright specs |
-| CI gates every pull request | `.github/workflows/ci.yml`: typecheck, lint, test, build |
 | 31-route admin panel | Route handlers in `laha-space/routes/admin.js` |
 | Three rate limiters, four email flows | `server.js`, `emails.js` |
 | 16 KB body caps | `clauseandcode/server.js` |
@@ -47,18 +70,35 @@ Nothing below is invented. If you are asked, this is the answer.
 | 14 FAQ entries as structured data | JSON-LD in `ai-clauseandcode/public/index.html` |
 | Seven-stage vetting pipeline | Stated on `lahaspace.com` |
 
-**Attested by you, not verifiable from public code.** These are fine to keep, but know that an interviewer cannot check them:
+**Attested by you, not verifiable from public code.** Fine to keep, but an interviewer cannot check them:
 
 - 20+ client products, 8+ businesses, 80+ early users
-- Boasis Brain's stack: Supabase pgvector, Voyage AI embeddings, Claude API, Node.js/Express, Hostinger VPS. No public repo contains this code. Be ready to explain chunking, retrieval, and how you evaluate answer quality.
+- Boasis Brain's stack: Supabase pgvector, Voyage AI embeddings, Claude API, Node.js/Express, Hostinger VPS. No public repo contains this code.
 
-## 3. What would make it stronger — the upgrade list
+## 3. Still open — read this one first
 
-Each line below is a real slot in the resume. Give me a number and I will swap it in. Approximate is fine; say so if it is an estimate.
+**1. The public repo does not show your work.** `main` is the team's prototype. Merge `arena/32c63c62-boasis-por` (or `portal-local-review`) into `main` so a recruiter who opens the link sees the product, not the hand-off. Two things must be fixed first:
+
+- `npm ci` fails: `package.json` and `package-lock.json` are out of sync (the lock has vitest 4.1.11, the manifest wants 5.1.2, and seven dev dependencies are missing from the lock). `npm install` rewrites the lock; the tests pass afterwards.
+- The decision log records that typecheck is red in the merged tree (the portal is React 18, the web app React 19, and the two sets of `@types/react` collide). CI runs `npm run typecheck`, so it must be green before the merge.
+
+**2. The live demo did not answer.** `boasis-por-production.up.railway.app` and `app.boasis.ae` both failed to load when I checked on 7 December. If the demo is up, it is the strongest proof you have — a live link beats a repository. If it is down, bring it up or take it out of the docs.
+
+**3. Boasis Brain's stack.** Confirm that pgvector, Voyage AI and Claude are still accurate. Your message on 2 December began "no claude…", and I could not tell whether that was only the start of "Clause & Code".
+
+**4. What you do not like about the resume.** You said you are not satisfied but not why. Tell me which part — wording, length, the projects chosen, the title, or the format — and I will fix that specifically.
+
+**5. Was Boasis Brain also Clause & Code work?** The Portal is marked as a client project and Brain is not. Tell me and I will make them consistent.
+
+**6. After 31 December**, change the education line from "expected December 2026" to "2026".
+
+## 4. What would make it stronger — the upgrade list
+
+Each line is a real slot in the resume. Give me a number and I will swap it in. Approximate is fine; say so if it is an estimate.
+
+**Boasis Portal** — early-access signups, companies created, demo sessions run, time from hand-off to first deploy, Lighthouse score, CI run time.
 
 **Laha Space** — teachers vetted, applications processed, bookings made, time-to-vet before vs after, Lighthouse score, uptime.
-
-**Boasis Portal** — early-access signups, demo bookings, CI run time, bundle size, Lighthouse score.
 
 **Boasis Brain** — number of source documents in the knowledge base, queries per week, answer accuracy, retrieval latency.
 
@@ -66,9 +106,9 @@ Each line below is a real slot in the resume. Give me a number and I will swap i
 
 **ISHUB** — experts onboarded, projects run, bids collected, and what the manual process was before.
 
-**Freelance** — earnings band, repeat or referral share, average delivery time, and one concrete before/after (LCP 4.1s to 1.8s, impressions 0 to 12k). The current SEO bullet says "most client sites" — name one site and one keyword instead.
+**Freelance** — earnings band, repeat or referral share, average delivery time, and one concrete before/after (LCP 4.1s to 1.8s, impressions 0 to 12k). The SEO bullet says "most client sites" — name one site and one keyword instead.
 
-## 4. Skills I removed, and why
+## 5. Skills I removed, and why
 
 | Removed | Reason |
 |---|---|
@@ -79,45 +119,41 @@ Each line below is a real slot in the resume. Give me a number and I will swap i
 | Google Search Console, Netlify | Tool noise |
 | cPanel, Hostinger | Signals shared hosting; replaced with "Linux VPS" |
 
-**Next.js is still listed on your word alone** — no public repo uses it. Keep it only if you can talk through a project you built with it. Same test applies to anything else you add.
-
-## 5. Still open — read this one first
-
-**1. Who built the Boasis Portal?** The first commit on `boasis-por` is titled *"the work from the team"*, and the second is "Add files via upload". The resume now says you **architected** the monorepo, **built** the rules engine and **added** 406 tests. If you were the engineer who built it, those lines are correct and you should keep them. If other people built parts of it, tell me which parts are yours and I will reword to match — for example "built the portal frontend and the rules engine" or "co-built". This is the strongest claim on the resume, so it is the one an interviewer will test hardest. Do not leave it ambiguous.
-
-**2. Was Boasis Brain also Clause & Code work?** I marked the Portal as a Clause & Code client and left Brain unmarked. Tell me and I will make them consistent.
-
-**3. After 31 December**, change the education line from "expected December 2026" to "2026".
-
-**4. Optional:** if you are willing to demo Boasis Brain, change its note from "not publicly accessible" to "walkthrough on request". That is a stronger line, but only if you mean it.
+Next.js was previously listed on your word alone. It is now verified: the portal's entry app is Next.js 15.
 
 ## 6. What an interviewer will probe
 
-These are not resume problems; they are things to have an answer ready for.
+These are not resume problems; they are things to have an answer ready for. For Boasis, `docs/DECISIONS.md` is the best preparation document you have — read it before every interview.
 
-- **Double booking on Laha Space.** The booking conflict check is a `SELECT` followed by an `INSERT` — not atomic. Two requests can both pass. The fix is a unique index on `(teacher_id, slot_date, slot_start_time)` where status is not cancelled, or a transaction with `SELECT ... FOR UPDATE`. Say this before they ask.
-- **The Clause & Code quiz backend.** `docs/quiz-backend.md` describes it, but `server.js` only validates, rate-limits and logs. The emailed quiz result is not wired. Do not claim it is.
+- **Boasis, tenancy.** "Why row-level security instead of filtering in the API?" Answer: a bug in a route cannot leak another company's data, because the database refuses the read.
+- **Boasis, activation.** "What stops a user from making themselves active?" Answer: activation is server-side only; the self-insert path on subscriptions was removed in migration 0011.
+- **Boasis, concurrency.** "Two requests create a company at the same time — what happens?" Answer: the count check alone let both through, so a private lock row with a revision counter now serialises inserts and aborts stale transactions.
+- **Boasis, MFA.** "What does `aal2` mean, and why enforce it in the database?" Answer: an authenticator-assurance level in the Supabase JWT; the restrictive policy means a session that has not passed the second factor cannot read the 19 tables even if the UI is bypassed.
+- **Boasis, payments.** "Why is there no payment gateway?" Answer: the provider is abstracted behind an interface; Solo's free year activates without a card; Trio is parked until the client's gateway (Ziina) is chosen. Say this before they ask — it is a deliberate decision, not a gap.
+- **Boasis, stack split.** "Why Next.js for the entry app and Vite for the portal?" Answer: the portal was the team's hand-off and was not rewritten; the entry app needed server-side auth, middleware and a gate, which is what Next.js gives in one deploy.
+- **Double booking on Laha Space.** The conflict check is a `SELECT` followed by an `INSERT` — not atomic. The fix is a partial unique index on `(teacher_id, slot_date, slot_start_time)` where status is not cancelled, or a transaction with `SELECT … FOR UPDATE`. Say this before they ask.
+- **The Clause & Code quiz backend.** `docs/quiz-backend.md` describes it, but `server.js` only validates, rate-limits and logs. The emailed result is not wired. Do not claim it is.
 - **ishub-expert's stack.** README and `schema.sql` say MySQL and Mailgun; the code uses Postgres and Nodemailer. Fix the repo before anyone reads it.
 - **The 961 activities on boasis.ae.** That dataset is not in your repo. Do not attribute it to yourself.
-- **ai.clauseandcode.** You have 20 of 60 commits. Say "built with two other developers", which is what the resume now says.
-- **Boasis Brain.** Expect "why pgvector over a managed vector store", "how do you stop it inventing a licence requirement", and "what is your evaluation set". The answer to the second one should reference the sourced-authority discipline in the portal.
+- **ai.clauseandcode.** You have 20 of 60 commits. Say "built with two other developers", which is what the resume says.
 
 ## 7. GitHub fixes, in priority order
 
-1. Rewrite the `clauseandcode` README — it still says only the header and hero are built.
-2. Add a profile README with three lines and links to the three live products.
-3. Pin `boasis-por`, `laha-space`, `clauseandcode`, `ishub-expert`.
-4. Add descriptions and topics to every repo you keep.
-5. Archive `art` (88 MB of assets), `ishub-qr-card`, `AI101-ML-Assignment-70177720`, and the empty `c-c-main-website`.
-6. Make `ishub-expert`'s README match the code.
-7. Consider making this `Work` repo private — it is public and contains your phone number and email.
+1. Merge the Boasis production branch into `main` (section 3, item 1). Nothing else on this list matters as much.
+2. Rewrite the `clauseandcode` README — it still says only the header and hero are built.
+3. Add a profile README with three lines and links to the live products.
+4. Pin `boasis-por`, `laha-space`, `clauseandcode`, `ishub-expert`.
+5. Add descriptions and topics to every repo you keep.
+6. Archive `art` (88 MB of assets), `ishub-qr-card`, `AI101-ML-Assignment-70177720`, and the empty `c-c-main-website`.
+7. Make `ishub-expert`'s README match the code.
+8. Consider making this `Work` repo private — it is public and contains your phone number and email.
 
 ## 8. How to use the files
 
-- **Send the PDF.** It is the exact layout, with selectable text that ATS parsers read correctly (verified).
-- **Use the `.docx` to edit.** Same content in Calibri. Keep bullets under about 175 characters so the master stays on one page.
+- **Send the PDF.** It is the exact layout, with selectable text that ATS parsers read correctly (verified with pypdf).
+- **Use the `.docx` to edit.** Same content in Calibri. Keep bullets under about 175 characters so the one-pager stays on one page.
 - **Use the `.md` for ATS text boxes** and for pasting into LinkedIn or an application form.
-- **Master** for remote US/EU roles. **GCC** for UAE roles and for applications where a recruiter wants detail.
+- **`Navaira-Resume.pdf`** for every application. **`Navaira-Resume-Detailed.pdf`** when a recruiter or agency asks for a full CV, or for UAE roles where two pages are normal.
 
 ### Rebuilding after an edit
 
@@ -129,4 +165,4 @@ python3 -m venv .venv
 .venv/bin/python resume/build/build_resume.py
 ```
 
-The script prints the page count for each PDF. The master must stay at 1 page. `resume/build/fonts/` holds Carlito (SIL Open Font License 1.1), which is metric-compatible with Calibri so the PDF and the Word file lay out identically.
+The script prints the page count for each PDF. `Navaira-Resume.pdf` must stay at 1 page. `resume/build/fonts/` holds Carlito (SIL Open Font License 1.1), which is metric-compatible with Calibri so the PDF and the Word file lay out identically.

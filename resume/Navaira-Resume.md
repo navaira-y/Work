@@ -1,19 +1,19 @@
 # NAVAIRA Y
 
-**Full-Stack Product Engineer | TypeScript · React · Node.js · PostgreSQL**
+**Full-Stack Product Engineer | TypeScript · React · Next.js · Node.js · PostgreSQL**
 
-Wah Cantt, Pakistan | Open to remote (UTC+5) | Available for full-time
+Wah Cantt, Pakistan | Open to remote (UTC+5) or UAE relocation | Available for full-time
 
 +92 333 3128513 | navaira.builds@gmail.com | github.com/navaira-y | linkedin.com/in/navaira-y
 
 ## Summary
 
-Full-stack product engineer with 4+ years taking web and mobile products from empty repository to production. Shipped 20+ client products end to end, then built internal systems for UAE client teams. Most recently built the portal and AI advisory service for a UAE company-setup startup: a six-package TypeScript monorepo with a rules engine for 49 licensing authorities, 406 tests and CI on every PR.
+Full-stack product engineer with 4+ years taking web and mobile products from empty repository to production. Shipped 20+ client products end to end. Most recently took a UAE company-setup portal from front-end prototype to deployed product: Next.js entry app, Supabase data layer, row-level security, subscriptions and MFA.
 
 ## Experience
 
 ### **Clause & Code** — Full Stack Developer (Contract)  
-*Nov 2024 – Present*
+*Nov 2024 – Jul 2026*
 
 - Built the consultancy's production site in React 18 and TypeScript: a diagnostic quiz that turns a visitor's answers into a written fix plan, a booking flow and a three.js character.
 - Wrote the prerender pipeline that makes the single-page app readable without JavaScript: per-route HTML with its own title, canonical, Open Graph tags and JSON-LD, plus sitemap.xml, robots.txt and llms.txt.
@@ -27,17 +27,17 @@ Full-stack product engineer with 4+ years taking web and mobile products from em
 - Improved Core Web Vitals and organic search through asset optimisation, server configuration and on-page SEO; most client sites were ranking for target keywords within 1–2 months of launch.
 ## Selected Projects
 
-### **Boasis Portal** — setup and management portal, UAE company-setup startup (Clause & Code client)  
+### **Boasis Portal** — production platform for a UAE company-setup portal (Clause & Code client)  
 *Sep – Nov 2026*
 
 [github.com/navaira-y/boasis-por](https://github.com/navaira-y/boasis-por) · [boasis.ae](https://boasis.ae)
 
-- Architected a six-package npm workspace (portal, server, schema, rules, content, assistant) so regulatory logic, content and UI change independently: 42,000 lines of strictly typed TypeScript across 40 screens.
-- Built a rules engine and content pipeline covering 49 UAE licensing authorities (DMCC, DIFC, ADGM, RAKEZ, JAFZA and others), where every fee, deadline and requirement is a sourced data file rather than application code.
-- Added 406 tests (392 unit, 14 end-to-end) and a CI pipeline that gates every pull request on typecheck, lint, test and build; implemented the assistant seam so an AI layer reads the same typed facts the screens render.
-- Built and deployed Boasis Brain, the retrieval-augmented generation service: vector search over a UAE licensing knowledge base using pgvector and Voyage AI embeddings, with Claude generating the answers.
+- Took a 40-screen front-end prototype from the client's team and made it a product: built the Next.js 15 entry app (email-code signup, session middleware, activation gate) and the Supabase data layer the prototype was missing.
+- Designed the database in 13 migrations — 25 tables with row-level security on all of them, so a bug in an API route cannot leak one company's data to another.
+- Built the subscription lifecycle: free-year activation, 30/14/7/1-day renewal reminders recorded idempotently, and expiry that locks the portal until the account pays.
+- Added TOTP multi-factor authentication enforced in the database, a content security policy, rate limiting and a health endpoint; 747 tests pass and the app ships as a Docker image on Railway.
 
-*Stack: TypeScript, React, Vite, React Query, Zod, NestJS, Vitest, Playwright, GitHub Actions*
+*Stack: Next.js 15, TypeScript, React, Supabase (Postgres, RLS, Auth), Docker, Railway, Vitest, Playwright*
 
 ### **Laha Space** — production teaching platform, seven-stage vetting pipeline  
 *2026*
@@ -50,15 +50,15 @@ Full-stack product engineer with 4+ years taking web and mobile products from em
 
 *Stack: Node.js, Express, EJS, PostgreSQL, Supabase, Resend*
 
-Also: ISHUB Expert League, a sealed-bid platform (github.com/navaira-y/ishub-expert)  ·  three.js and GSAP sites
+Also: Boasis Brain, a retrieval-augmented advisory service  ·  ISHUB Expert League, a sealed-bid platform (github.com/navaira-y/ishub-expert)  ·  three.js and GSAP sites
 
 ## Skills
 
 - **Languages:** TypeScript, JavaScript, SQL, HTML5, CSS3
 - **Frontend and mobile:** React, Next.js, React Native (Expo), Tailwind CSS, React Query, three.js / React Three Fiber, GSAP
-- **Backend:** Node.js, Express, REST APIs, PostgreSQL, Supabase, Zod, JWT and session auth
+- **Backend:** Node.js, Express, REST APIs, PostgreSQL (schema design, row-level security), Supabase, Zod, JWT and session auth
 - **Testing and CI:** Vitest, Playwright, Node test runner, GitHub Actions
-- **Infrastructure:** Vercel, Linux VPS, Git, Core Web Vitals, prerendering, internationalisation (RTL)
+- **Infrastructure:** Docker, Railway, Vercel, Linux VPS, Git, Core Web Vitals, prerendering, internationalisation (RTL)
 
 ## Education
 

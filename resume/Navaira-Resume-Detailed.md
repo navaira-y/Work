@@ -1,19 +1,19 @@
 # NAVAIRA Y
 
-**Full-Stack Product Engineer | TypeScript · React · Node.js · PostgreSQL**
+**Full-Stack Product Engineer | TypeScript · React · Next.js · Node.js · PostgreSQL**
 
-Wah Cantt, Pakistan | Available for full-time | Open to UAE relocation
+Wah Cantt, Pakistan | Open to remote (UTC+5) or UAE relocation | Available for full-time
 
 +92 333 3128513 | navaira.builds@gmail.com | github.com/navaira-y | linkedin.com/in/navaira-y
 
 ## Summary
 
-Full-stack product engineer with 4+ years taking web and mobile products from empty repository to production, including two years building systems for UAE clients. Shipped 20+ client products end to end, then built internal tools, booking flows and admin systems for UAE teams at a UAE consultancy. Most recently built the portal and AI advisory service for a UAE company-setup startup: a six-package TypeScript monorepo whose rules engine covers 49 licensing authorities, with 406 automated tests and CI gates on every pull request.
+Full-stack product engineer with 4+ years taking web and mobile products from empty repository to production. Shipped 20+ client products end to end. Most recently took a UAE company-setup portal from front-end prototype to deployed product: Next.js entry app, Supabase data layer, row-level security, subscriptions and MFA.
 
 ## Experience
 
 ### **Clause & Code** — Full Stack Developer (Contract)  
-*Nov 2024 – Present*
+*Nov 2024 – Jul 2026*
 
 *Remote — UAE-based consultancy*
 
@@ -34,19 +34,21 @@ Full-stack product engineer with 4+ years taking web and mobile products from em
 - Improved Core Web Vitals and organic search through asset optimisation, server configuration and on-page SEO; most client sites were ranking for target keywords within 1–2 months of launch.
 ## Selected Projects
 
-### **Boasis Portal** — setup and management portal, UAE company-setup startup (Clause & Code client)  
+### **Boasis Portal** — production platform for a UAE company-setup portal (Clause & Code client)  
 *Sep – Nov 2026*
 
 [github.com/navaira-y/boasis-por](https://github.com/navaira-y/boasis-por) · [boasis.ae](https://boasis.ae)
 
-- Architected a six-package npm workspace (portal, server, schema, rules, content, assistant) so regulatory logic, content and UI change independently: 42,000 lines of strictly typed TypeScript across 40 screens.
-- Built a rules engine and content pipeline covering 49 UAE licensing authorities (DMCC, DIFC, ADGM, RAKEZ, JAFZA and others): each authority is one typed shape (licence fees and validity, premises and visa quota, people and passport rules, playbooks) parsed through the shared schema at load, so adding an authority is a content change and a malformed file throws instead of rendering.
-- Added 406 tests (392 unit, 14 end-to-end across six Playwright specs) and a CI pipeline that runs typecheck, lint, test and build on every pull request.
-- Implemented the assistant seam so an AI layer reads the same typed facts the screens render.
-- Built it as an installable PWA with relative asset paths and hash routing, so the same build can be served from any path or wrapped as a phone app without a rewrite rule.
-- Every screen works in light and dark at phone and desktop widths and uses logical CSS properties throughout, so Arabic RTL costs nothing later.
+- Took a 40-screen front-end prototype from the client's team and made it a product: built the Next.js 15 entry app (email-code signup, session middleware, activation gate) and served the existing React portal behind it.
+- Wrote the Supabase data layer the prototype was missing — every repository the screens expect, with per-field history and one audit row per write.
+- Designed the schema in 13 migrations: 25 tables with row-level security on all of them, company rows scoped to their owner, and a unique constraint that makes a duplicate licence number impossible.
+- Fixed a race in company creation: a count check alone let two simultaneous requests both pass, so a private lock row now serialises inserts, including direct REST and service-role writes.
+- Built the subscription lifecycle: free-year activation, 30/14/7/1-day reminders recorded idempotently in a reminder ledger, and expiry that locks the portal and routes the account to payment.
+- Added TOTP multi-factor authentication enforced below the UI — a restrictive policy on 19 tables requires a second factor once one is enrolled — plus a content security policy, rate limiting and a health/diagnostics endpoint.
+- Containerised the app and deployed it on Railway with Supabase; 747 unit and integration tests pass, and typecheck, lint, tests and build gate every pull request.
+- Wrote the architecture notes, an append-only decision log and the deploy runbook.
 
-*Stack: TypeScript, React, Vite, React Query, Zod, NestJS, Vitest, Playwright, GitHub Actions*
+*Stack: Next.js 15, TypeScript, React, Supabase (Postgres, RLS, Auth), Docker, Railway, Vitest, Playwright*
 
 ### **Boasis Brain** — retrieval-augmented advisory service for UAE licensing  
 *2026*
@@ -64,13 +66,12 @@ Full-stack product engineer with 4+ years taking web and mobile products from em
 [github.com/navaira-y/laha-space](https://github.com/navaira-y/laha-space) · [lahaspace.com](https://lahaspace.com)
 
 - Built the platform end to end: public listing and booking, teacher applications with document upload, a browser voice-note recorder for community onboarding and a 31-route admin panel that runs the vetting pipeline.
-- Modelled the vetting pipeline as staged applicant records with per-stage notes and protected document storage, so the team can see where every applicant is and why.
 - Wrote the availability engine that generates bookable slots from each teacher's weekly hours, drops cancelled bookings and returns a 409 when a slot is taken mid-checkout.
 - Hardened it for production: Postgres-backed sessions, Helmet, three rate limiters, admin-only media routes and four transactional email flows.
-- Kept the public pages server-rendered with no client framework, so listing and booking stay fast on mobile connections without a SPA bundle.
 
 *Stack: Node.js, Express, EJS, PostgreSQL, Supabase, Resend*
 
+- Kept the public pages server-rendered with no client framework, so listing and booking stay fast on mobile connections without a SPA bundle.
 ### **ISHUB Expert League** — sealed-bid platform for a UAE expert network  
 *2026*
 
@@ -106,10 +107,10 @@ Full-stack product engineer with 4+ years taking web and mobile products from em
 
 - **Languages:** TypeScript, JavaScript, SQL, HTML5, CSS3
 - **Frontend:** React, Next.js, Tailwind CSS, React Query, three.js / React Three Fiber, GSAP
-- **Backend:** Node.js, Express, REST APIs, PostgreSQL, Supabase, Zod, JWT and session auth
+- **Backend:** Node.js, Express, REST APIs, PostgreSQL (schema design, row-level security), Supabase, Zod, JWT and session auth
 - **Mobile:** React Native (Expo)
 - **Testing and CI:** Vitest, Playwright, Node test runner, GitHub Actions
-- **Infrastructure:** Vercel, Linux VPS, Git, Core Web Vitals, prerendering, internationalisation (RTL)
+- **Infrastructure:** Docker, Railway, Vercel, Linux VPS, Git, Core Web Vitals, prerendering, internationalisation (RTL)
 - **Domain:** UAE company setup and licensing, AED pricing, Arabic RTL, structured data for search and AI assistants
 
 ## Education
