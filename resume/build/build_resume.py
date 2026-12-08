@@ -90,7 +90,7 @@ SKILLS = [
 EXPERIENCE = [
     {"t": "section", "text": "Experience"},
     {"t": "entry", "bold": "Clause & Code", "rest": " — Full Stack Developer (Contract)",
-     "right": "Nov 2024 – Oct 2026", "sub": "Remote — UAE-based consultancy"},
+     "right": "Nov 2024 – Nov 2026", "sub": "Remote — UAE-based consultancy"},
     {"t": "bullet", "text": "Built the consultancy's production site in React 18 and TypeScript: a diagnostic quiz that turns a visitor's answers into a written fix plan, a booking flow and a three.js character."},
     {"t": "bullet", "text": "Wrote the prerender pipeline that makes the single-page app readable without JavaScript: per-route HTML with its own title, canonical, Open Graph tags and JSON-LD, plus sitemap.xml, robots.txt and llms.txt."},
     {"t": "bullet", "text": "Built the Node/Express server behind it: input validation, IP rate limiting, 16 KB body caps and security headers."},
@@ -119,7 +119,7 @@ LAHA = [
 
 CLIENT = [
     {"t": "entry", "bold": "Confidential client — UAE company-setup platform",
-     "rest": " (through Clause & Code)", "right": "Oct 2026"},
+     "rest": " (through Clause & Code)", "right": "Jul – Oct 2026"},
     {"t": "note", "text": "Client name withheld."},
 
     {"t": "subentry", "bold": "Production portal",
