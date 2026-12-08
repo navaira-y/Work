@@ -100,14 +100,14 @@ Nothing below is invented. If you are asked, this is the answer.
 
 **1. Numbers are the real gap.** This is the main reason a resume "does not look like it will work": every bullet says what you built, and almost none says what it changed. I have used only what can be verified, which is why the count is low. The upgrade list is in section 4. Four numbers from you would change the resume more than any wording I can do.
 
-**2. The public repository does not show your work.** `main` is the team's prototype. Merge `arena/32c63c62-boasis-por` (or `portal-local-review`) into `main`. Two things must be fixed first:
+**2. The portal code is not on `main`, and you have decided to leave it that way.** The production layer lives on `arena/32c63c62-boasis-por` and `portal-local-review`; `main` still shows the team's hand-off. The resume does not link the repository, so nothing on the resume depends on this. If an interviewer asks to see the code, screen-share the branch. Two things to know before you do:
 
-- `npm ci` fails: `package.json` and `package-lock.json` are out of sync (the lock has vitest 4.1.11, the manifest wants 5.1.2, and seven dev dependencies are missing from the lock). `npm install` rewrites the lock; the tests pass afterwards.
-- The decision log records that typecheck is red in the merged tree (the portal is React 18, the web app React 19, and the two sets of `@types/react` collide). CI runs `npm run typecheck`, so it must be green before the merge.
+- `npm ci` fails on that branch: `package.json` and `package-lock.json` are out of sync (the lock has vitest 4.1.11, the manifest wants 5.1.2, and seven dev dependencies are missing from the lock). `npm install` rewrites the lock; the tests pass afterwards.
+- The decision log records that typecheck is red in the merged tree (the portal is React 18, the web app React 19, and the two sets of `@types/react` collide). The tests and the build are unaffected.
 
 **3. The live demo did not answer.** `boasis-por-production.up.railway.app` and `app.boasis.ae` both failed to load on 7 December. If the demo is up, it is the strongest proof you have. If it is down, bring it up or take it out of the docs.
 
-**4. This repository is public.** It contains your phone number, your email, and these notes, which name the client. The client's own repositories (`boasis-por`, `boasis-web`, `boasis-f`) are public too, so the name is already discoverable — but it does not have to be on your resume, and it should not be in a repository with your contact details. Make this one private.
+**4. This repository is public.** It holds your phone number, your email, and these notes, which name the client. You made the client's repositories public for this audit and are making them private again. This one is still public — make it private too, or tell me to.
 
 **5. Was the RAG service also Clause & Code work?** The portal is marked as client work through the consultancy and the RAG service is not. Tell me and I will make them consistent.
 
@@ -164,13 +164,12 @@ These are not resume problems; they are things to have an answer ready for. For 
 ## 7. GitHub fixes, in priority order
 
 1. Make this `Work` repository private (section 3, item 4).
-2. Merge the portal's production branch into `main` (section 3, item 2).
-3. Rewrite the `clauseandcode` README — it still says only the header and hero are built.
-4. Add a profile README with three lines and links to the live products.
-5. Pin `laha-space`, `clauseandcode`, `ishub-expert`, and the portal repository if the client allows it to stay public.
-6. Add descriptions and topics to every repo you keep.
-7. Archive `art` (88 MB of assets), `ishub-qr-card`, `AI101-ML-Assignment-70177720`, and the empty `c-c-main-website`.
-8. Make `ishub-expert`'s README match the code.
+2. Rewrite the `clauseandcode` README — it still says only the header and hero are built.
+3. Add a profile README with three lines and links to the live products.
+4. Pin `laha-space`, `clauseandcode`, `ishub-expert`.
+5. Add descriptions and topics to every repo you keep.
+6. Archive `art` (88 MB of assets), `ishub-qr-card`, `AI101-ML-Assignment-70177720`, and the empty `c-c-main-website`.
+7. Make `ishub-expert`'s README match the code.
 
 ## 8. How to use the files
 
