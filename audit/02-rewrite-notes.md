@@ -1,6 +1,6 @@
 # Rewrite Notes — what changed, and what is still open
 
-**Updated:** 7 December 2026
+**Updated:** 8 December 2026
 **Files:** `resume/Navaira-Resume.{pdf,docx,md}` — one resume, two pages. Your original `Navaira-Resume.docx` is untouched.
 
 > **This file names the client and the repositories.** That is deliberate: it is your evidence record, and you need the branch names to find the work again. The resume names none of it. Keep this repository private.
@@ -107,7 +107,7 @@ Nothing below is invented. If you are asked, this is the answer.
 
 **3. The live demo did not answer.** `boasis-por-production.up.railway.app` and `app.boasis.ae` both failed to load on 7 December. If the demo is up, it is the strongest proof you have. If it is down, bring it up or take it out of the docs.
 
-**4. This repository is public.** It holds your phone number, your email, and these notes, which name the client. You made the client's repositories public for this audit and are making them private again. This one is still public — make it private too, or tell me to.
+**4. This repository is still public, and I could not change that.** It holds your phone number, your email, and these notes, which name the client. You approved making it private on 8 December. The GitHub connection in this session can push code here but cannot change repository settings, so the visibility did not change. Make it private in the browser: **Settings → General → Danger Zone → Change visibility → Make private**. The client's two repositories (`boasis-por`, `boasis-f`) are also still public.
 
 **5. Was the RAG service also Clause & Code work?** The portal is marked as client work through the consultancy and the RAG service is not. Tell me and I will make them consistent.
 
@@ -157,19 +157,22 @@ These are not resume problems; they are things to have an answer ready for. For 
 - **Marketing site, the hole you closed.** "What was wrong, and how did you find it?" Answer: the server served its own directory, so the sign-up list and `.git` were downloadable; a guard now blocks them, and writes are atomic with 0600 permissions so a shared host cannot read a customer list mid-write.
 - **Double booking on Laha Space.** The conflict check is a `SELECT` followed by an `INSERT` — not atomic. The fix is a partial unique index on `(teacher_id, slot_date, slot_start_time)` where status is not cancelled, or a transaction with `SELECT … FOR UPDATE`. Say this before they ask.
 - **The Clause & Code quiz backend.** `docs/quiz-backend.md` describes it, but `server.js` only validates, rate-limits and logs. The emailed result is not wired. Do not claim it is.
-- **ishub-expert's stack.** README and `schema.sql` say MySQL and Mailgun; the code uses Postgres and Nodemailer. Fix the repo before anyone reads it.
+- **ishub-expert's schema.** The README fix is written (`github/readme-ishub-expert.md`) and says PostgreSQL and Nodemailer, which is what the code uses. `server/db/schema.sql` is still a MySQL draft and is missing the `skills` table, `users.skills`, `projects.status` and `projects.assigned_expert_id`. It will not create a working database. I did not rewrite it because I cannot check a new schema against the live database.
+- **The Clause & Code site bullet on the resume.** The resume says the site has "a booking flow and a three.js character". In the code the booking buttons open a Google Calendar page, and the hero robot is drawn in SVG; the three.js robot is on the `/simple` page. If you agree, the bullet becomes: "Built the consultancy's production site in React 18 and TypeScript: a diagnostic quiz that turns a visitor's answers into a written fix plan, and a robot in the hero whose eyes follow the pointer."
 - **The 961 activities on the marketing site.** That dataset is not in your repo. Do not attribute it to yourself.
 - **ai.clauseandcode.** You have 20 of 60 commits. Say "built with two other developers", which is what the resume says.
 
 ## 7. GitHub fixes, in priority order
 
-1. Make this `Work` repository private (section 3, item 4).
-2. Rewrite the `clauseandcode` README — it still says only the header and hero are built.
-3. Add a profile README with three lines and links to the live products.
-4. Pin `laha-space`, `clauseandcode`, `ishub-expert`.
-5. Add descriptions and topics to every repo you keep.
-6. Archive `art` (88 MB of assets), `ishub-qr-card`, `AI101-ML-Assignment-70177720`, and the empty `c-c-main-website`.
-7. Make `ishub-expert`'s README match the code.
+Everything in this list is written and checked against the code. It is waiting on one thing: the GitHub connection used from this session can push code to this repository only, and cannot change repository settings, the profile, or any other repository. Reconnect GitHub in Arena with access to all repositories, then the list can be applied in one pass. See section 9.
+
+1. Make this `Work` repository private — you have to do this one in the browser.
+2. Create `navaira-y/navaira-y` with the profile README (`github/readme-profile.md`).
+3. Set the bio and location.
+4. Replace the READMEs: `clauseandcode`, `ai-clauseandcode`, `treo-studios`, `ishub-expert`, and add one to `art` on `main`.
+5. Set the description, homepage and topics on the nine public repositories (the values are in `github/apply.json`).
+6. Pin six repositories in the browser: `laha-space`, `clauseandcode`, `treo-studios`, `art`, `ishub-expert`, `smash`.
+7. Make the client's two repositories private — you said you are doing this.
 
 ## 8. How to use the files
 
@@ -189,3 +192,30 @@ python3 -m venv .venv
 ```
 
 The script prints the page count. `resume/build/fonts/` holds Carlito (SIL Open Font License 1.1), which is metric-compatible with Calibri so the PDF and the Word file lay out identically.
+
+---
+
+## 9. GitHub overhaul — 8 December
+
+**What was checked.** Every public repository was read, cloned and compared with its README and its live site. Every link in the profile table answered when fetched. No repository has topics, none is pinned, and there is no profile README.
+
+**What was written** (in `github/`):
+
+| File | Goes to |
+|---|---|
+| `readme-profile.md` | new repository `navaira-y/navaira-y` |
+| `readme-clauseandcode.md` | `clauseandcode` — replaces a README that said only the header and hero were built |
+| `readme-ai-clauseandcode.md` | `ai-clauseandcode` — replaces a README with a stale "TODO before deploy" list |
+| `readme-treo-studios.md` | `treo-studios` — the README was one line |
+| `readme-ishub-expert.md` | `ishub-expert` — corrects MySQL to PostgreSQL and Mailgun to Nodemailer, and the bid flow |
+| `readme-art.md` | `art`, `main` branch — the default branch had no README |
+| `apply.json` | descriptions, homepages, topics, bio and location |
+
+**What is blocked.** The GitHub connection can push code to this repository and nowhere else. Three pushes were refused with "Permission denied", and every settings change (repository description, topics, visibility, profile bio) was refused with "Resource not accessible by integration".
+
+**Things found that you should decide on:**
+
+- `clauseandcode/DEPLOY.md` is a private push note with a misspelt repository URL; `booking-payments.md` is a plan for the client's pricing. Neither belongs in a public repository. I left both alone.
+- The `art` site is published from the branch `arena/01a05962-art`, and the README on that branch names an older branch. The default branch holds only the media.
+- Your LinkedIn profile exists at `linkedin.com/in/navaira-y`, but LinkedIn marks it a thin profile: no headline or summary was visible.
+- The profile website field is empty and I left it empty: there is no personal site, and pointing it at a client's or a former employer's site would misrepresent you.

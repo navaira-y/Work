@@ -1,0 +1,138 @@
+{
+  "profile": {
+    "bio": "Full-stack engineer — TypeScript, React, Next.js, Node.js, PostgreSQL. I take products from empty repo to production. Open to full-time roles, remote or UAE.",
+    "location": "Wah Cantt, Pakistan"
+  },
+  "profile_repo": {
+    "name": "navaira-y",
+    "visibility": "public",
+    "readme": "github/readme-profile.md"
+  },
+  "make_private": [
+    "Work"
+  ],
+  "untouched": [
+    "boasis-por",
+    "boasis-f"
+  ],
+  "readmes": {
+    "clauseandcode": "github/readme-clauseandcode.md",
+    "ai-clauseandcode": "github/readme-ai-clauseandcode.md",
+    "treo-studios": "github/readme-treo-studios.md",
+    "ishub-expert": "github/readme-ishub-expert.md",
+    "art": "github/readme-art.md"
+  },
+  "repos": {
+    "laha-space": {
+      "description": "Production platform for a women's learning community: seven-stage teacher vetting, slot-based session booking and an admin panel. Node.js, Express, EJS, PostgreSQL on Supabase.",
+      "homepage": "https://lahaspace.com",
+      "topics": [
+        "nodejs",
+        "express",
+        "ejs",
+        "postgresql",
+        "supabase",
+        "server-side-rendering"
+      ]
+    },
+    "clauseandcode": {
+      "description": "Consultancy site with a diagnostic quiz that writes visitors a fix plan, a prerendered blog and project pages, and a robot whose eyes follow the pointer. React, TypeScript, Vite, Express.",
+      "homepage": "https://clauseandcode.com",
+      "topics": [
+        "react",
+        "typescript",
+        "vite",
+        "tailwindcss",
+        "threejs",
+        "express",
+        "seo"
+      ]
+    },
+    "ai-clauseandcode": {
+      "description": "English, French and Arabic landing page and blog for an AI service launch, with right-to-left layout, hreflang tags and FAQ structured data. Node.js, Express, static HTML.",
+      "homepage": "https://ai.clauseandcode.com",
+      "topics": [
+        "nodejs",
+        "express",
+        "html",
+        "i18n",
+        "seo",
+        "json-ld"
+      ]
+    },
+    "treo-studios": {
+      "description": "Studio site with step-by-step project journeys, a robot mascot that follows the pointer and a WhatsApp contact flow. React, TypeScript, Vite, Tailwind CSS.",
+      "homepage": "https://treo-studios.vercel.app",
+      "topics": [
+        "react",
+        "typescript",
+        "vite",
+        "tailwindcss"
+      ]
+    },
+    "ishub-expert": {
+      "description": "Sealed-bid platform for a UAE consultancy: admins shortlist experts for a project, each expert submits one bid, the admin awards it. React, Node.js, Express, PostgreSQL, JWT.",
+      "homepage": "",
+      "topics": [
+        "react",
+        "nodejs",
+        "express",
+        "postgresql",
+        "jwt",
+        "react-router"
+      ]
+    },
+    "smash": {
+      "description": "Concept site for a fictional smash-burger brand: one video scrubbed frame by frame by scroll position. React, TypeScript, GSAP ScrollTrigger, Lenis, Canvas.",
+      "homepage": "https://navaira-y.github.io/smash/",
+      "topics": [
+        "react",
+        "typescript",
+        "gsap",
+        "vite",
+        "tailwindcss",
+        "canvas"
+      ]
+    },
+    "valery-residences": {
+      "description": "Concept landing page for a fictional luxury property brand, built to push scroll-driven animation: masked hero, horizontal archive, stacked cards. React, TypeScript, three.js, GSAP.",
+      "homepage": "https://navaira-y.github.io/valery-residences/",
+      "topics": [
+        "react",
+        "typescript",
+        "threejs",
+        "gsap",
+        "vite",
+        "tailwindcss"
+      ]
+    },
+    "art": {
+      "description": "Scroll-driven gallery site for the acrylic artist Dana Habayeb: fifteen originals and six prints in a 3D circular gallery. Static HTML, CSS and JavaScript, live on GitHub Pages.",
+      "homepage": "https://navaira-y.github.io/art/",
+      "topics": [
+        "html",
+        "css",
+        "javascript",
+        "scroll-animation",
+        "github-pages"
+      ]
+    },
+    "ishub-qr-card": {
+      "description": null,
+      "homepage": "https://navaira-y.github.io/ishub-qr-card/",
+      "topics": [
+        "html",
+        "javascript",
+        "qr-code"
+      ]
+    }
+  },
+  "pin_in_ui": [
+    "laha-space",
+    "clauseandcode",
+    "treo-studios",
+    "art",
+    "ishub-expert",
+    "smash"
+  ]
+}
