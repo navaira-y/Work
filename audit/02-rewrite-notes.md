@@ -16,7 +16,7 @@
 | Headline is now **Full Stack Engineer** | It is what recruiters search for and what job posts say. The ownership positioning moved into the first words of the summary: "Product-minded full-stack engineer…" |
 | **Boasis Portal rewritten** around the production layer | Section 1. The old lines credited you with the front end and rules engine — the team's work. |
 | **Marketing site added** | You built it and made the repository public. 79 tests verified. |
-| Clause & Code dated **Nov 2024 – Jul 2026** | The role is finished. |
+| Clause & Code dated **Nov 2024 – Oct 2026** | You confirmed on 7 December that the role ended in October. Your original resume said July. |
 | Skills gained **Next.js, Docker, Railway, row-level security** | All four are in the portal repository. |
 
 ### Why two pages is the right length for you

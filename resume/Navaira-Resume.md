@@ -13,7 +13,7 @@ Product-minded full-stack engineer with 4+ years taking web and mobile products 
 ## Experience
 
 ### **Clause & Code** — Full Stack Developer (Contract)  
-*Nov 2024 – Jul 2026*
+*Nov 2024 – Oct 2026*
 
 *Remote — UAE-based consultancy*
 
@@ -35,7 +35,7 @@ Product-minded full-stack engineer with 4+ years taking web and mobile products 
 ## Selected Projects
 
 ### **Confidential client — UAE company-setup platform** (through Clause & Code)  
-*Sep – Nov 2026*
+*Oct 2026*
 
 *Client name withheld.*
 
