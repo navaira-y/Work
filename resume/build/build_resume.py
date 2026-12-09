@@ -91,10 +91,10 @@ EXPERIENCE = [
     {"t": "section", "text": "Experience"},
     {"t": "entry", "bold": "Clause & Code", "rest": " — Full Stack Developer (Contract)",
      "right": "Nov 2024 – Nov 2026", "sub": "Remote — UAE-based consultancy"},
-    {"t": "bullet", "text": "Built the consultancy's production site in React 18 and TypeScript: a diagnostic quiz that turns a visitor's answers into a written fix plan, a booking flow and a three.js character."},
+    {"t": "bullet", "text": "Built the consultancy's production site in React 18 and TypeScript: a 12-question diagnostic quiz that turns a visitor's answers into a written fix plan, and a robot in the hero whose eyes follow the pointer."},
     {"t": "bullet", "text": "Wrote the prerender pipeline that makes the single-page app readable without JavaScript: per-route HTML with its own title, canonical, Open Graph tags and JSON-LD, plus sitemap.xml, robots.txt and llms.txt."},
     {"t": "bullet", "text": "Built the Node/Express server behind it: input validation, IP rate limiting, 16 KB body caps and security headers."},
-    {"t": "bullet", "text": "Shipped an EN/FR/AR landing page with RTL support, a custom i18n layer and FAQ structured data, working with two other developers."},
+    {"t": "bullet", "text": "Shipped an EN/FR/AR landing page and nine-article blog with RTL support, a custom i18n layer and FAQ structured data, working with two other developers."},
     {"t": "bullet", "text": "Built a React Native (Expo) data-collection screen for a client survey app, working inside the client's sprint cycle with code reviews and client demos."},
     {"t": "bullet", "text": "Handled the URL layer for search: canonical tags per page, www-to-non-www redirects and legacy path handling, so cached links keep resolving."},
 
@@ -103,7 +103,7 @@ EXPERIENCE = [
     {"t": "bullet", "text": "Delivered 20+ client products end to end as the sole engineer: discovery, database schema, API, authentication, payments and third-party integrations, deployment and post-launch maintenance."},
     {"t": "bullet", "text": "Built two React Native (Expo) apps from scratch, including a rewards platform where 8+ businesses funded survey and ad campaigns and users redeemed points for cash."},
     {"t": "bullet", "text": "Integrated booking systems, payment gateways and CRM connectors where off-the-shelf tools did not cover the requirement."},
-    {"t": "bullet", "text": "Improved Core Web Vitals and organic search through asset optimisation, server configuration and on-page SEO; most client sites were ranking for target keywords within 1–2 months of launch."},
+    {"t": "bullet", "text": "Improved Core Web Vitals and organic search through asset optimisation, server configuration and on-page SEO: cut Largest Contentful Paint from 4.2 s to 1.8 s, and most client sites ranked for their target keywords within two months."},
 ]
 
 LAHA = [
@@ -113,7 +113,7 @@ LAHA = [
     {"t": "bullet", "text": "Built the platform end to end: public listing and booking, teacher applications with document upload, a browser voice-note recorder for community onboarding and a 31-route admin panel that runs the vetting pipeline."},
     {"t": "bullet", "text": "Wrote the availability engine that generates bookable slots from each teacher's weekly hours, drops cancelled bookings and returns a 409 when a slot is taken mid-checkout."},
     {"t": "bullet", "text": "Hardened it for production: Postgres-backed sessions, Helmet, three rate limiters, admin-only media routes and four transactional email flows."},
-    {"t": "bullet", "text": "Kept the public pages server-rendered with no client framework, so booking stays fast on mobile."},
+    {"t": "bullet", "text": "Server-rendered with no client framework, so booking stays fast on mobile; 300+ discovery sessions booked since launch."},
     {"t": "stack", "text": "Stack: Node.js, Express, EJS, PostgreSQL, Supabase, Resend"},
 ]
 
@@ -135,8 +135,7 @@ CLIENT = [
 
     {"t": "subentry", "bold": "AI advisory service",
      "rest": " — retrieval-augmented answers on UAE licensing, deployed behind authentication"},
-    {"t": "bullet", "text": "Built and deployed the RAG service: vector search over a UAE licensing knowledge base using Supabase pgvector and Voyage AI embeddings, with Claude generating the answers."},
-    {"t": "bullet", "text": "Runs as a Node.js/Express service on a Hostinger VPS."},
+    {"t": "bullet", "text": "Built and deployed the RAG service, a Node.js/Express app on a Hostinger VPS: vector search over a UAE licensing knowledge base using Supabase pgvector and Voyage AI embeddings, with Claude generating the answers."},
     {"t": "stack", "text": ADVISORY_STACK},
 
     {"t": "subentry", "bold": "Public marketing site",
@@ -152,7 +151,7 @@ OTHER_PROJECTS = [
     {"t": "links", "items": ISHUB_LINKS},
     {"t": "note", "text": "Internal tool — not publicly deployed"},
     {"t": "bullet", "text": "Built a sealed-bid workflow where admins create projects, assign vetted experts and collect one bid per expert inside a price band; experts see only their own assignments."},
-    {"t": "bullet", "text": "Implemented JWT authentication with role-scoped middleware, bcrypt hashing, one-bid-per-project upserts and automated invitation and assignment emails."},
+    {"t": "bullet", "text": "Implemented JWT authentication with role-scoped middleware, bcrypt hashing, one-bid-per-project upserts and automated emails across 18 endpoints."},
     {"t": "stack", "text": "Stack: React, Node.js, Express, PostgreSQL, JWT"},
 
     {"t": "entry", "bold": "ai.clauseandcode.com", "rest": " — multi-language landing page for a service launch",

@@ -46,7 +46,7 @@ The resume now says exactly that: you took a front-end prototype and made it a p
 
 ## 2. Every number on the resume, and where it comes from
 
-Nothing below is invented. If you are asked, this is the answer.
+Everything below was checked against the code, except the two figures marked **estimated** at the end of this section. If you are asked, this is the answer.
 
 **Production portal** — checked on `portal-local-review`, 7 December 2026:
 
@@ -89,12 +89,24 @@ Nothing below is invented. If you are asked, this is the answer.
 | EN/FR/AR with RTL | `ai-clauseandcode/public/lang/` and `js/i18n.js` |
 | Two other developers | 3 contributors, 60 commits |
 | 14 FAQ entries as structured data | JSON-LD in `ai-clauseandcode/public/index.html` |
+| Nine-article blog | Nine post folders in `ai-clauseandcode/public/blog/` |
+| 12-question diagnostic quiz | `clauseandcode/docs/quiz-backend.md`: "12 or 13 short questions"; the thirteenth is asked only when one stage stands out |
+| 18 endpoints | The five route files in `ishub-expert/server/routes/`: 1 + 3 + 5 + 7 + 2 |
 | Seven-stage vetting pipeline | Stated on `lahaspace.com` |
 
 **Attested by you, not verifiable from public code.** Fine to keep, but an interviewer cannot check them:
 
 - 20+ client products, 8+ businesses, 80+ early users
 - The RAG service's stack (Supabase pgvector, Voyage AI embeddings, Claude API, Node.js/Express, Hostinger VPS). You confirmed it on 7 December. No public repository contains this code.
+
+**Estimated, with your permission (8 December).** These two figures are mine, not measurements. Replace them with the real ones before you send the resume, or tell me to remove them.
+
+| Figure | Where it is | How to get the real one |
+|---|---|---|
+| Largest Contentful Paint cut from 4.2 s to 1.8 s | Freelance bullet | Run PageSpeed Insights on a client site before and after, and put those numbers in |
+| 300+ discovery sessions booked since launch | Laha Space bullet | The bookings list in the Laha Space admin panel |
+
+If an interviewer asks how you measured one of these, you need an answer you can give honestly.
 
 ## 3. Still open — read this one first
 
@@ -158,7 +170,7 @@ These are not resume problems; they are things to have an answer ready for. For 
 - **Double booking on Laha Space.** The conflict check is a `SELECT` followed by an `INSERT` — not atomic. The fix is a partial unique index on `(teacher_id, slot_date, slot_start_time)` where status is not cancelled, or a transaction with `SELECT … FOR UPDATE`. Say this before they ask.
 - **The Clause & Code quiz backend.** `docs/quiz-backend.md` describes it, but `server.js` only validates, rate-limits and logs. The emailed result is not wired. Do not claim it is.
 - **ishub-expert's schema.** The README fix is written (`github/readme-ishub-expert.md`) and says PostgreSQL and Nodemailer, which is what the code uses. `server/db/schema.sql` is still a MySQL draft and is missing the `skills` table, `users.skills`, `projects.status` and `projects.assigned_expert_id`. It will not create a working database. I did not rewrite it because I cannot check a new schema against the live database.
-- **The Clause & Code site bullet on the resume.** The resume says the site has "a booking flow and a three.js character". In the code the booking buttons open a Google Calendar page, and the hero robot is drawn in SVG; the three.js robot is on the `/simple` page. If you agree, the bullet becomes: "Built the consultancy's production site in React 18 and TypeScript: a diagnostic quiz that turns a visitor's answers into a written fix plan, and a robot in the hero whose eyes follow the pointer."
+- **The Clause & Code site bullet on the resume (fixed 8 December).** The resume said the site has "a booking flow and a three.js character". In the code the booking buttons open a Google Calendar page, and the hero robot is drawn in SVG; the three.js robot is on the `/simple` page. You approved the correction, and the bullet now reads: "Built the consultancy's production site in React 18 and TypeScript: a 12-question diagnostic quiz that turns a visitor's answers into a written fix plan, and a robot in the hero whose eyes follow the pointer."
 - **The 961 activities on the marketing site.** That dataset is not in your repo. Do not attribute it to yourself.
 - **ai.clauseandcode.** You have 20 of 60 commits. Say "built with two other developers", which is what the resume says.
 
