@@ -8,7 +8,7 @@ Wah Cantt, Pakistan | Open to remote | Available for full-time
 
 ## Summary
 
-Full-stack engineer with 4+ years taking web and mobile products from an empty repo to production. Shipped 20+ client products, usually as the only engineer. Most recently took a UAE company-setup platform from a 40-screen prototype to a deployed, multi-tenant product in four months, and built an AI advisory service for the same client.
+Full-stack engineer with 4+ years building web and mobile products from an empty repo to production. Shipped 20+ client products, most as the only engineer. Most recently took a 40-screen prototype to a deployed, multi-tenant SaaS product in four months. I use AI coding tools to go faster on code structure and front end. The database and security work I do myself, and I review every change before it ships.
 
 ## Experience
 
@@ -60,7 +60,7 @@ Full-stack engineer with 4+ years taking web and mobile products from an empty r
 - Built two React Native (Expo) apps from scratch, including a rewards platform where 8+ businesses funded survey and ad campaigns and users redeemed points for cash.
 - The second was a planner and fitness app with a Node.js/Express backend that syncs data across devices; 80+ early users tested it.
 - Integrated booking systems, payment gateways and CRM connectors where off-the-shelf tools did not cover the requirement.
-- Improved Core Web Vitals and organic search through asset optimisation, server configuration and on-page SEO: cut Largest Contentful Paint from 4.2 s to under 3 s, and moved client sites up the rankings for their target keywords.
+- Improved Core Web Vitals and organic search through asset optimisation, server configuration and on-page SEO: cut Largest Contentful Paint from 4.2 s to 2 s, and moved client sites up the rankings for their target keywords.
 - Built scroll-driven React, three.js and GSAP sites for other clients, including a canvas video that scrubs frame by frame with scroll position.
 ## Selected Projects
 
@@ -96,7 +96,6 @@ Full-stack engineer with 4+ years taking web and mobile products from an empty r
 - **AI:** RAG with pgvector, Voyage AI embeddings, Claude API, llms.txt and JSON-LD for AI search
 - **Testing and CI:** Vitest, Playwright, Node test runner, GitHub Actions
 - **Infrastructure:** Docker, Railway, Vercel, Linux VPS, Git, Core Web Vitals, prerendering, internationalisation (RTL)
-- **Domain:** UAE company setup and licensing, multi-tenant SaaS
 
 ## Education
 

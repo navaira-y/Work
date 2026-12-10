@@ -261,3 +261,10 @@ The script prints the page count. `resume/build/fonts/` holds Carlito (SIL Open 
 - **Voice.** No em dashes remain (there were eight). "end to end" is gone. "Hardened" is used once. The 26 bullets open with 16 different words.
 - **Checked this pass and found true.** The quiz is finished on the front end: `src/content/quiz.ts` holds the questions, scoring and plan wording, and `docs/quiz-backend.md` says the plan is shown on the page; the backend that emails it is not built, and the resume does not claim it. The hero robot's eyes track the pointer (`HeroRobot.tsx`, `usePointer`). Laha Space: 128 commits, all yours; public listing, slots and booking, teacher applications with photo and document upload, voice notes on the join page, 31 admin routes.
 
+**Summary, skills and figures, 10 December.**
+
+- **Largest Contentful Paint.** You set the figure at 2 s, so the line reads "from 4.2 s to 2 s". It is your figure, not a PageSpeed measurement.
+- **Domain row removed.** It held "UAE company setup and licensing, multi-tenant SaaS". Neither helps a Canadian reader, and the multi-tenant work is already shown under the portal. Skills now has six rows.
+- **Summary rewritten** so that it does not change per application and does not lead with the UAE: role and years, ownership, the most recent result in words that travel, and how you work. The last two sentences are yours: you use AI coding tools for code structure and front end, do the database and security work yourself, and review every change before it ships.
+- **Migration count.** Explained to you; still off the resume until you count the files in `supabase/migrations` on the production branch.
+
