@@ -1,6 +1,6 @@
 # Clause & Code
 
-The website for Clause & Code, a UAE consultancy that maps how a business runs and builds the systems and AI agents around it.
+The website for Clause & Code, a consultancy that maps how a business runs and builds the systems and AI agents around it.
 
 **Live:** https://clauseandcode.com
 

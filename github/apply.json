@@ -1,6 +1,6 @@
 {
   "profile": {
-    "bio": "I build apps, web apps, websites, platforms and the solutions behind them — React Native included. Empty repo in, live product out. Open to UAE or remote.",
+    "bio": "I build apps, web apps, websites, platforms and the solutions behind them — React Native included. Empty repo in, live product out.",
     "location": ""
   },
   "profile_repo": {
@@ -71,7 +71,7 @@
       ]
     },
     "ishub-expert": {
-      "description": "Sealed-bid platform for a UAE consultancy: admins shortlist experts for a project, each expert submits one bid, the admin awards it. React, Node.js, Express, PostgreSQL, JWT.",
+      "description": "Sealed-bid platform for a consultancy: admins shortlist experts for a project, each expert submits one bid, the admin awards it. React, Node.js, Express, PostgreSQL, JWT.",
       "homepage": "",
       "topics": [
         "react",
