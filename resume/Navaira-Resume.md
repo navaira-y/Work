@@ -8,7 +8,7 @@ Wah Cantt, Pakistan | Open to remote | Available for full-time
 
 ## Summary
 
-Full-stack engineer with 3.5+ years building web and mobile products from an empty repo to production. Shipped 20+ client products, most as the only engineer. Most recently took a 40-screen prototype to a deployed, multi-tenant SaaS product in four months. I use AI coding tools to go faster on code structure and front end. The database and security work I do myself, and I review every change before it ships.
+Full-stack engineer with 3.5+ years building web and mobile products from an empty repo to production. Shipped 15+ client products, most as the only engineer. Most recently took a 40-screen prototype to a deployed, multi-tenant SaaS product in four months. I use AI coding tools to go faster on code structure and front end. The database and security work I do myself, and I review every change before it ships.
 
 ## Experience
 
@@ -56,7 +56,7 @@ Full-stack engineer with 3.5+ years building web and mobile products from an emp
 
 *Remote, for e-commerce, services and corporate clients*
 
-- Delivered 20+ client products as the only engineer on each, from scoping the work with the client through database, API, payments, deployment and the fixes that come after launch.
+- Delivered 15+ client products as the only engineer on each, from scoping the work with the client through database, API, payments, deployment and the fixes that come after launch.
 - Built two React Native (Expo) apps from scratch, including a rewards platform where 8+ businesses funded survey and ad campaigns and users redeemed points for cash.
 - The second was a planner and fitness app with a Node.js/Express backend that syncs data across devices; 80+ early users tested it.
 - Integrated booking systems, payment gateways and CRM connectors where off-the-shelf tools did not cover the requirement.

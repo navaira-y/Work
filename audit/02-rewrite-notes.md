@@ -277,3 +277,5 @@ The script prints the page count. `resume/build/fonts/` holds Carlito (SIL Open 
 
 **Freelance start date, 10 December.** You corrected the freelance start to April 2023; the original resume said May 2022. The entry now reads "Apr 2023 – Dec 2025" and the summary says "3.5+ years", because April 2023 to November 2026 is 3 years and 8 months. The profile README draft was changed to "3.5+ years" as well, so it will not contradict the resume.
 
+**Client count lowered, 10 December.** You asked to bring the figure down from 20+ to 15+. Both lines now say "15+ client products". Your original resume said "applications for 20+ clients"; the earlier note above ("20+ client products, attested by you") records the figure the resume no longer uses. With April 2023 as the freelance start, 15+ works out to one build every ten weeks, which a reader can believe; 20+ was one every seven. The word "products" is unchanged; "projects" is still my suggestion.
+
