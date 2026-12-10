@@ -85,8 +85,8 @@ SITE_STACK = "Stack: Node.js, Express, Nodemailer, HTML5, CSS3, JavaScript"
 
 SKILLS = [
     ("Languages", "TypeScript, JavaScript, SQL, HTML5, CSS3"),
-    ("Frontend and mobile", "React, Next.js, React Native (Expo), Tailwind CSS, React Query, three.js / React Three Fiber, GSAP"),
-    ("Backend", "Node.js, Express, REST APIs, PostgreSQL (schema design, row-level security), Supabase, Zod, JWT and session auth"),
+    ("Frontend and mobile", "React, Next.js, React Native (Expo), Tailwind CSS, three.js / React Three Fiber, GSAP"),
+    ("Backend", "Node.js, Express, REST APIs, PostgreSQL (schema design, row-level security), Supabase, JWT and session auth"),
     ("AI", "RAG with pgvector, Voyage AI embeddings, Claude API, llms.txt and JSON-LD for AI search"),
     ("Testing and CI", "Vitest, Playwright, Node test runner, GitHub Actions"),
     ("Infrastructure", "Docker, Railway, Vercel, Linux VPS, Git, Core Web Vitals, prerendering, internationalisation (RTL)"),

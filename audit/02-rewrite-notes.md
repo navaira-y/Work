@@ -268,3 +268,10 @@ The script prints the page count. `resume/build/fonts/` holds Carlito (SIL Open 
 - **Summary rewritten** so that it does not change per application and does not lead with the UAE: role and years, ownership, the most recent result in words that travel, and how you work. The last two sentences are yours: you use AI coding tools for code structure and front end, do the database and security work yourself, and review every change before it ships.
 - **Migration count.** Explained to you; still off the resume until you count the files in `supabase/migrations` on the production branch.
 
+**Final check, 10 December.** You asked whether the resume is ready to send. It was read line by line against the code that can still be read.
+
+- **Found true.** Contact details match your original resume. The quiz has 12 questions (`src/content/quiz.ts`: business type, team size, belief, nine areas). The server caps bodies at 16 KB and sets five security headers. React 18 and TypeScript are the site's versions. The French page commit is yours (23 July). ai.clauseandcode.com has three contributors (sumaiyamsh 31, you 20, choumous 9). RTL is yours: `public/js/i18n.js` switches `dir` for Arabic, added in your commit `fcb463b`. Laha Space: 31 admin routes, three rate limiters, four email flows, 409 when a slot is taken. ISHUB: 18 endpoints, one-bid-per-project upsert, price band, admin-only middleware.
+- **Removed from Skills: React Query and Zod.** Both appear only in the other team's hand-off prototype (the portal repository's `main` branch). No commit of yours that I can read uses them. Put them back if you used them in the Next.js entry app or the Supabase layer.
+- **Migration count.** You think 14. The review branch showed 14 and the old resume said 13, so it stays off until the folder is counted on the production branch.
+- **Domain row.** Stays off. One resume serves remote roles in any country, and the UAE work is already in four experience lines.
+
