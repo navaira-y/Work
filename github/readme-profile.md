@@ -1,11 +1,9 @@
 ## Navaira Y
 
-Full-stack engineer. I take web and mobile products from an empty repository to production — schema, API, interface, deployment — often as the only engineer on the project.
+Full-stack engineer. I build apps, platforms and the solutions behind them — React Native included. Empty repo in, live product out.
 
-**TypeScript · React · Next.js · Node.js · Express · PostgreSQL · Supabase · React Native (Expo) · Docker**
-
-- 4+ years of production work, most of it as the sole engineer
-- Wah Cantt, Pakistan (UTC+5) — open to remote roles and relocation to the UAE
+- 4+ years of production work, most of it as the only engineer on the project
+- Open to UAE or remote roles
 - [LinkedIn](https://www.linkedin.com/in/navaira-y) · navaira.builds@gmail.com
 
 ### Production sites
@@ -23,6 +21,7 @@ Full-stack engineer. I take web and mobile products from an empty repository to 
 | Project | What it is | |
 | --- | --- | --- |
 | **ISHUB Expert League** | Sealed-bid platform: admins shortlist experts for a project, each expert submits one bid, the admin awards it. React, Node.js, Express, PostgreSQL, JWT. | [Code](https://github.com/navaira-y/ishub-expert) |
+| **React Native apps** | Two Expo apps built from scratch, including a rewards platform funded by 8+ businesses. Client work, so no public repository. | — |
 
 ### Concept builds
 

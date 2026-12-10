@@ -14,8 +14,8 @@ For each: **Settings → General → Danger Zone → Change visibility → Make 
 
 On your profile, click **Edit profile**.
 
-- **Bio:** `Full-stack engineer — TypeScript, React, Next.js, Node.js, PostgreSQL. I take products from empty repo to production. Open to full-time roles, remote or UAE.`
-- **Location:** `Wah Cantt, Pakistan`
+- **Bio:** `I build apps, platforms and the solutions behind them — React Native included. Empty repo in, live product out. Open to UAE or remote roles.`
+- **Location:** leave empty.
 - **Website:** leave empty.
 
 ## 3. Profile README (3 minutes)

@@ -233,3 +233,5 @@ The script prints the page count. `resume/build/fonts/` holds Carlito (SIL Open 
 - The profile website field is empty and I left it empty: there is no personal site, and pointing it at a client's or a former employer's site would misrepresent you.
 
 **8 December, later.** The GitHub connection was checked again and still cannot write anywhere except this repository. `github/DO-IT-YOURSELF.md` lists every change as copy-and-paste text, in the order to do it, for the case where the connection is not widened.
+
+**Bio, 8 December.** You rejected the skills-list bio. The new one names apps, platforms and solutions, says React Native is included, says "Open to UAE or remote roles", and says nothing about where you live. The location field on the profile is left empty for the same reason; the resume still says Wah Cantt, Pakistan.
