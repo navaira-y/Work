@@ -231,3 +231,5 @@ The script prints the page count. `resume/build/fonts/` holds Carlito (SIL Open 
 - The `art` site is published from the branch `arena/01a05962-art`, and the README on that branch names an older branch. The default branch holds only the media.
 - Your LinkedIn profile exists at `linkedin.com/in/navaira-y`, but LinkedIn marks it a thin profile: no headline or summary was visible.
 - The profile website field is empty and I left it empty: there is no personal site, and pointing it at a client's or a former employer's site would misrepresent you.
+
+**8 December, later.** The GitHub connection was checked again and still cannot write anywhere except this repository. `github/DO-IT-YOURSELF.md` lists every change as copy-and-paste text, in the order to do it, for the case where the connection is not widened.
