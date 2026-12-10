@@ -64,8 +64,8 @@ AI_LINKS = [
     ("ai.clauseandcode.com", "https://ai.clauseandcode.com"),
 ]
 
-TITLE = "Full Stack Engineer  |  TypeScript · React · Next.js · Node.js · PostgreSQL"
-META = "Wah Cantt, Pakistan  |  Open to remote (UTC+5) or UAE relocation  |  Available for full-time"
+TITLE = "Full-Stack Engineer  |  TypeScript · React · Next.js · Node.js · PostgreSQL"
+META = "Wah Cantt, Pakistan  |  Open to remote (UTC+5)  |  Available for full-time"
 SUMMARY = (
     "Product-minded full-stack engineer with 4+ years taking web and mobile products from empty repository to "
     "production. Shipped 20+ client products end to end. Most recently took a UAE company-setup platform "
@@ -89,7 +89,7 @@ SKILLS = [
 
 EXPERIENCE = [
     {"t": "section", "text": "Experience"},
-    {"t": "entry", "bold": "Clause & Code", "rest": " — Full Stack Developer (Contract)",
+    {"t": "entry", "bold": "Clause & Code", "rest": " — Full-Stack Developer (Contract)",
      "right": "Nov 2024 – Nov 2026", "sub": "Remote — UAE-based consultancy"},
     {"t": "bullet", "text": "Built the consultancy's production site in React 18 and TypeScript: a 12-question diagnostic quiz that turns a visitor's answers into a written fix plan, and a robot in the hero whose eyes follow the pointer."},
     {"t": "bullet", "text": "Wrote the prerender pipeline that makes the single-page app readable without JavaScript: per-route HTML with its own title, canonical, Open Graph tags and JSON-LD, plus sitemap.xml, robots.txt and llms.txt."},
@@ -98,7 +98,7 @@ EXPERIENCE = [
     {"t": "bullet", "text": "Built a React Native (Expo) data-collection screen for a client survey app, working inside the client's sprint cycle with code reviews and client demos."},
     {"t": "bullet", "text": "Handled the URL layer for search: canonical tags per page, www-to-non-www redirects and legacy path handling, so cached links keep resolving."},
 
-    {"t": "entry", "bold": "Freelance Full Stack Developer", "rest": "",
+    {"t": "entry", "bold": "Freelance Full-Stack Developer", "rest": "",
      "right": "May 2022 – Dec 2025", "sub": "Remote — 20+ clients across e-commerce, services and corporate sectors"},
     {"t": "bullet", "text": "Delivered 20+ client products end to end as the sole engineer: discovery, database schema, API, authentication, payments and third-party integrations, deployment and post-launch maintenance."},
     {"t": "bullet", "text": "Built two React Native (Expo) apps from scratch, including a rewards platform where 8+ businesses funded survey and ad campaigns and users redeemed points for cash."},
@@ -120,16 +120,15 @@ LAHA = [
 CLIENT = [
     {"t": "entry", "bold": "Confidential client — UAE company-setup platform",
      "rest": " (through Clause & Code)", "right": "Jul – Oct 2026"},
-    {"t": "note", "text": "Client name withheld."},
 
     {"t": "subentry", "bold": "Production portal",
      "rest": " — a 40-screen front-end prototype from the client's team, taken to a deployed product"},
     {"t": "bullet", "text": "Built the Next.js 15 entry app the prototype needed — email-code signup, session middleware and an activation gate — and the Supabase data layer behind its screens."},
-    {"t": "bullet", "text": "Made the platform multi-tenant at the database level: 13 migrations, 25 tables, row-level security on every one, so no API bug can leak one company's data to another."},
+    {"t": "bullet", "text": "Made the platform multi-tenant at the database level: 13 migrations, 25 tables, row-level security on every one, so tenant isolation is enforced by the database, not by application code."},
     {"t": "bullet", "text": "Built the subscription lifecycle: free-year activation, a renewal engine with 30/14/7/1-day reminders, and automatic lock-out when a period ends."},
     {"t": "bullet", "text": "Closed the gaps a launch would have exposed: TOTP multi-factor authentication enforced in the database, a content security policy, rate limiting and a health endpoint."},
     {"t": "bullet", "text": "Fixed a race that let two simultaneous requests create the same company twice; a lock row now serialises writes, including direct API and admin writes."},
-    {"t": "bullet", "text": "Shipped it as a Docker image on Railway with 747 passing tests and a pipeline that gates every pull request on typecheck, lint, tests and build."},
+    {"t": "bullet", "text": "Shipped it as a Docker image on Railway with 747 passing tests and a pipeline that runs typecheck, lint, tests and build on every pull request."},
     {"t": "bullet", "text": "Wrote the architecture notes, the decision log and the deploy runbook the client's team works from."},
     {"t": "stack", "text": PORTAL_STACK},
 
