@@ -8,7 +8,7 @@ Wah Cantt, Pakistan | Open to remote | Available for full-time
 
 ## Summary
 
-Full-stack engineer with 3.5+ years building web and mobile products from an empty repo to production. Shipped 15+ client products, most as the only engineer. Most recently took a 40-screen prototype to a deployed, multi-tenant SaaS product in four months. I use AI coding tools to go faster on code structure and front end. The database and security work I do myself, and I review every change before it ships.
+Full-stack engineer with 3.5+ years building web and mobile products from an empty repo to production. Shipped 15+ client projects, most as the only engineer. Most recently took a 40-screen prototype to a deployed, multi-tenant SaaS product in four months. I use AI coding tools to go faster on code structure and front end. The database and security work I do myself, and I review every change before it ships.
 
 ## Experience
 
@@ -99,4 +99,4 @@ Full-stack engineer with 3.5+ years building web and mobile products from an emp
 
 ## Education
 
-BSc Computer Science, COMSATS University, Islamabad, expected January 2027
+Bachelor of Computer Science (BCS), COMSATS University, Islamabad, expected January 2027
