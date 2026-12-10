@@ -55,7 +55,7 @@ Everything below was checked against the code, except the two figures marked **e
 | 40-screen front-end prototype | 38 routes in `apps/portal/src/app/router.tsx`; the decision log says "~40 screens" |
 | Next.js 15 entry app | `apps/web/package.json`; 9,607 lines in 78 files |
 | Email-code signup, session middleware, activation gate | `apps/web/app/(auth)/signup/`, `apps/web/middleware.ts`, `lib/gate.ts`, `lib/access.ts`, `lib/activation.ts` |
-| 13 migrations, 25 tables, row-level security on every one | `supabase/migrations/0001` to `0013`; counted `create table` and `alter table … enable row level security` |
+| 25 tables, row-level security on every one | `supabase/migrations/0001` to `0013`; counted `create table` and `alter table … enable row level security`. The migration count is no longer on the resume: one reading of the branches gave 13 and another 14, and the repository is private again, so it could not be re-checked |
 | Duplicate licence number impossible | `companies_no_duplicates unique (authority_id, licence_number)` in `0001`; unique index in `0004` |
 | Race fixed with a lock row | `0012_company_creation_guard.sql` — `company_creation_locks` serialises inserts, including direct REST and service-role writes |
 | 30/14/7/1-day reminders, recorded idempotently | `RENEWAL_THRESHOLDS = [30, 14, 7, 1]` in `apps/web/lib/renewals.ts`; `subscription_reminders` ledger |
@@ -71,7 +71,7 @@ Everything below was checked against the code, except the two figures marked **e
 |---|---|
 | 79 tests | Ran `npm test`: 79 pass |
 | Waitlist and contact flow, notification and receipt emails | `/api/waitlist`, `/api/contact`, `lib/mail-templates.js` |
-| Sign-up data and repository no longer publicly readable | `guard` in `server.js`; the comment records that the old build served `data/*.json` and `.git/` to any `curl` |
+| Sign-up data and repository no longer publicly readable | `guard` in `server.js`; the comment records that the old build served `data/*.json` and `.git/` to any `curl`. Taken off the resume on 10 December: on paper it reads as a leak you shipped. Keep it for the interview |
 | Forms rate-limited | `formGateLimit` in `lib/protect.js`; `test/rate-limit.test.js` |
 | Visitor IPs stored only as salted hashes | `/api/first-visit` in `server.js` |
 | Atomic writes | temp file plus rename, mode 0600 |
@@ -99,12 +99,12 @@ Everything below was checked against the code, except the two figures marked **e
 - 20+ client products, 8+ businesses, 80+ early users
 - The RAG service's stack (Supabase pgvector, Voyage AI embeddings, Claude API, Node.js/Express, Hostinger VPS). You confirmed it on 7 December. No public repository contains this code.
 
-**Estimated, with your permission (8 December).** These two figures are mine, not measurements. Replace them with the real ones before you send the resume, or tell me to remove them.
+**Estimated, with your permission (8 December).** These two figures were mine, not measurements. On 10 December you asked to keep the performance figure, made realistic, and to drop the bookings count.
 
 | Figure | Where it is | How to get the real one |
 |---|---|---|
-| Largest Contentful Paint cut from 4.2 s to 1.8 s | Freelance bullet | Run PageSpeed Insights on a client site before and after, and put those numbers in |
-| 300+ discovery sessions booked since launch | Laha Space bullet | The bookings list in the Laha Space admin panel |
+| Largest Contentful Paint cut from 4.2 s to under 3 s | Freelance bullet | Still an estimate. Run PageSpeed Insights on a client site before and after, and put those numbers in |
+| 300+ discovery sessions booked since launch | Removed from the Laha Space bullet on 10 December | The bookings list in the Laha Space admin panel, if you ever want it back |
 
 If an interviewer asks how you measured one of these, you need an answer you can give honestly.
 
@@ -119,11 +119,11 @@ If an interviewer asks how you measured one of these, you need an answer you can
 
 **3. The live demo did not answer.** `boasis-por-production.up.railway.app` and `app.boasis.ae` both failed to load on 7 December. If the demo is up, it is the strongest proof you have. If it is down, bring it up or take it out of the docs.
 
-**4. This repository is still public, and I could not change that.** It holds your phone number, your email, and these notes, which name the client. You approved making it private on 8 December. The GitHub connection in this session can push code here but cannot change repository settings, so the visibility did not change. Make it private in the browser: **Settings → General → Danger Zone → Change visibility → Make private**. The client's two repositories (`boasis-por`, `boasis-f`) are also still public.
+**4. This repository is still public, and I could not change that.** It holds your phone number, your email, and these notes, which name the client. You approved making it private on 8 December. The GitHub connection in this session can push code here but cannot change repository settings, so the visibility did not change. Make it private in the browser: **Settings → General → Danger Zone → Change visibility → Make private**. The client's two repositories (`boasis-por`, `boasis-f`) are private again as of 10 December. This one is not: the notes name the client in 21 lines and are readable without signing in, and the resume links to the GitHub profile that holds it.
 
 **5. Was the RAG service also Clause & Code work?** The portal is marked as client work through the consultancy and the RAG service is not. Tell me and I will make them consistent.
 
-**6. After 31 December**, change the education line from "expected December 2026" to "2026".
+**6. Education line.** You said on 10 December that you graduate at the start of January 2027, so it now reads "expected January 2027". After you graduate, change it to the year the degree is conferred.
 
 ## 4. What would make it stronger — the upgrade list
 
@@ -237,3 +237,15 @@ The script prints the page count. `resume/build/fonts/` holds Carlito (SIL Open 
 **Bio, 8 December.** You rejected the skills-list bio. The new one names apps, platforms and solutions, says React Native is included, says "Open to UAE or remote roles", and says nothing about where you live. The location field on the profile is left empty for the same reason; the resume still says Wah Cantt, Pakistan.
 
 **Resume header, 8 December.** You never said you wanted UAE relocation; I had added "or UAE relocation" to the header and you asked for it to go. It is gone. Saying that you worked with a UAE client, remotely, is fine and stays in the experience and project lines. Three other lines were corrected in the same pass: the note "Client name withheld." was removed because the title already says "Confidential client"; "gates every pull request on typecheck" became "runs typecheck, lint, tests and build on every pull request", because the decision log records that typecheck is red in the merged tree; and "no API bug can leak one company's data" became "tenant isolation is enforced by the database, not by application code", because the first is an absolute claim. "Full Stack" is now hyphenated to match the rest of the document.
+
+**Resume, 10 December.** You asked for a recruiter's assessment before locking the resume, then told me to do what a recruiter would recommend. Findings and changes:
+
+- **Structure.** The client platform moved from Selected Projects into Experience under Clause & Code: it was paid work through the consultancy, and it is the strongest thing on the page. The `ai.clauseandcode.com` project entry was deleted because it repeated a bullet from that role. "Mobile and interactive web" was folded into the Freelance role. Selected Projects now holds only the two projects a reader can check: Laha Space and ISHUB Expert League.
+- **Repetition removed.** "20+ client products" was on the page three times and is now twice, in the summary and the Freelance bullet. The rewards app, the EN/FR/AR landing page, "custom i18n layer", "two other developers" and "canonical" each appeared twice and now appear once.
+- **The RAG service** is now named in the summary and has an AI row in Skills. It was one bullet at the top of page two.
+- **Wording.** "Built" opened 11 of 31 bullets; it now opens 7 of 26. Every bullet was one sentence; three are now two. Em dashes went from 15 to 8, all of them in headings. "…not by application code" is gone.
+- **Numbers.** "300+ discovery sessions" is removed. The Largest Contentful Paint figure now reads "from 4.2 s to under 3 s" at your request; it stays an estimate until you measure it. The migration count is removed for the reason in section 2.
+- **Marketing-site bullet.** It no longer says the sign-up data "is no longer publicly readable". The exposure was real (section 2), which makes it a good interview story and a bad resume line.
+- **Education** now reads "expected January 2027".
+- **Links.** `clauseandcode.com` and `ai.clauseandcode.com` are linked under Clause & Code, so the first role can be checked. The resume has eight clickable links.
+- **Still open.** Were the RAG service and the marketing site also Clause & Code work? The layout places all three under that role. If they were not, say so and I will split them.
