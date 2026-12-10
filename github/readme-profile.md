@@ -2,7 +2,7 @@
 
 Full-stack engineer. I build apps, web apps, websites, platforms and the solutions behind them — React Native included. Empty repo in, live product out.
 
-- 4+ years of production work, most of it as the only engineer on the project
+- 3.5+ years of production work, most of it as the only engineer on the project
 - [LinkedIn](https://www.linkedin.com/in/navaira-y) · navaira.builds@gmail.com
 
 ### Production sites

@@ -275,3 +275,5 @@ The script prints the page count. `resume/build/fonts/` holds Carlito (SIL Open 
 - **Migration count.** You think 14. The review branch showed 14 and the old resume said 13, so it stays off until the folder is counted on the production branch.
 - **Domain row.** Stays off. One resume serves remote roles in any country, and the UAE work is already in four experience lines.
 
+**Freelance start date, 10 December.** You corrected the freelance start to April 2023; the original resume said May 2022. The entry now reads "Apr 2023 – Dec 2025" and the summary says "3.5+ years", because April 2023 to November 2026 is 3 years and 8 months. The profile README draft was changed to "3.5+ years" as well, so it will not contradict the resume.
+

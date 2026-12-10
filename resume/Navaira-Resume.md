@@ -8,7 +8,7 @@ Wah Cantt, Pakistan | Open to remote | Available for full-time
 
 ## Summary
 
-Full-stack engineer with 4+ years building web and mobile products from an empty repo to production. Shipped 20+ client products, most as the only engineer. Most recently took a 40-screen prototype to a deployed, multi-tenant SaaS product in four months. I use AI coding tools to go faster on code structure and front end. The database and security work I do myself, and I review every change before it ships.
+Full-stack engineer with 3.5+ years building web and mobile products from an empty repo to production. Shipped 20+ client products, most as the only engineer. Most recently took a 40-screen prototype to a deployed, multi-tenant SaaS product in four months. I use AI coding tools to go faster on code structure and front end. The database and security work I do myself, and I review every change before it ships.
 
 ## Experience
 
@@ -52,7 +52,7 @@ Full-stack engineer with 4+ years building web and mobile products from an empty
 *Stack: Node.js, Express, Nodemailer, HTML5, CSS3, JavaScript*
 
 ### **Freelance Full-Stack Developer**  
-*May 2022 – Dec 2025*
+*Apr 2023 – Dec 2025*
 
 *Remote, for e-commerce, services and corporate clients*
 
