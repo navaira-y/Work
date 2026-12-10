@@ -77,7 +77,7 @@ SUMMARY = (
     "tools to go faster on code structure and front end. The database and security work I do "
     "myself, and I review every change before it ships."
 )
-EDUCATION = "Bachelor of Computer Science (BCS), COMSATS University, Islamabad, expected January 2027"
+EDUCATION = "Bachelor of Science in Computer Science (BSCS), COMSATS University, Islamabad, expected January 2027"
 
 PORTAL_STACK = "Stack: Next.js 15, TypeScript, React, Supabase (Postgres, RLS, Auth), Docker, Railway, Vitest, Playwright"
 ADVISORY_STACK = "Stack: Node.js, Express, Supabase (pgvector), Voyage AI, Claude API"

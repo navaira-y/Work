@@ -99,4 +99,4 @@ Full-stack engineer with 3.5+ years building web and mobile products from an emp
 
 ## Education
 
-Bachelor of Computer Science (BCS), COMSATS University, Islamabad, expected January 2027
+Bachelor of Science in Computer Science (BSCS), COMSATS University, Islamabad, expected January 2027
