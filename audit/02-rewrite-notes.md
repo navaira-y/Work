@@ -279,3 +279,5 @@ The script prints the page count. `resume/build/fonts/` holds Carlito (SIL Open 
 
 **Client count lowered, 10 December.** You asked to bring the figure down from 20+ to 15+. Both lines now say "15+ client products". Your original resume said "applications for 20+ clients"; the earlier note above ("20+ client products, attested by you") records the figure the resume no longer uses. With April 2023 as the freelance start, 15+ works out to one build every ten weeks, which a reader can believe; 20+ was one every seven. The word "products" is unchanged; "projects" is still my suggestion.
 
+**Freelance bullet without a number, 10 December.** At your suggestion the bullet now reads "Worked as the only engineer for most clients, from scoping the work with the client through database, API, payments, deployment and the fixes that come after launch." The count (15+) now appears once, in the summary.
+

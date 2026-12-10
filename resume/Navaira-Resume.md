@@ -56,7 +56,7 @@ Full-stack engineer with 3.5+ years building web and mobile products from an emp
 
 *Remote, for e-commerce, services and corporate clients*
 
-- Delivered 15+ client products as the only engineer on each, from scoping the work with the client through database, API, payments, deployment and the fixes that come after launch.
+- Worked as the only engineer for most clients, from scoping the work with the client through database, API, payments, deployment and the fixes that come after launch.
 - Built two React Native (Expo) apps from scratch, including a rewards platform where 8+ businesses funded survey and ad campaigns and users redeemed points for cash.
 - The second was a planner and fitness app with a Node.js/Express backend that syncs data across devices; 80+ early users tested it.
 - Integrated booking systems, payment gateways and CRM connectors where off-the-shelf tools did not cover the requirement.
