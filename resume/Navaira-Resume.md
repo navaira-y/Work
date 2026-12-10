@@ -1,8 +1,8 @@
 # NAVAIRA Y
 
-**Full Stack Engineer | TypeScript · React · Next.js · Node.js · PostgreSQL**
+**Full-Stack Engineer | TypeScript · React · Next.js · Node.js · PostgreSQL**
 
-Wah Cantt, Pakistan | Open to remote (UTC+5) or UAE relocation | Available for full-time
+Wah Cantt, Pakistan | Open to remote (UTC+5) | Available for full-time
 
 +92 333 3128513 | navaira.builds@gmail.com | github.com/navaira-y | linkedin.com/in/navaira-y
 
@@ -12,7 +12,7 @@ Product-minded full-stack engineer with 4+ years taking web and mobile products 
 
 ## Experience
 
-### **Clause & Code** — Full Stack Developer (Contract)  
+### **Clause & Code** — Full-Stack Developer (Contract)  
 *Nov 2024 – Nov 2026*
 
 *Remote — UAE-based consultancy*
@@ -23,7 +23,7 @@ Product-minded full-stack engineer with 4+ years taking web and mobile products 
 - Shipped an EN/FR/AR landing page and nine-article blog with RTL support, a custom i18n layer and FAQ structured data, working with two other developers.
 - Built a React Native (Expo) data-collection screen for a client survey app, working inside the client's sprint cycle with code reviews and client demos.
 - Handled the URL layer for search: canonical tags per page, www-to-non-www redirects and legacy path handling, so cached links keep resolving.
-### **Freelance Full Stack Developer**  
+### **Freelance Full-Stack Developer**  
 *May 2022 – Dec 2025*
 
 *Remote — 20+ clients across e-commerce, services and corporate sectors*
@@ -37,16 +37,14 @@ Product-minded full-stack engineer with 4+ years taking web and mobile products 
 ### **Confidential client — UAE company-setup platform** (through Clause & Code)  
 *Jul – Oct 2026*
 
-*Client name withheld.*
-
 **Production portal** — a 40-screen front-end prototype from the client's team, taken to a deployed product
 
 - Built the Next.js 15 entry app the prototype needed — email-code signup, session middleware and an activation gate — and the Supabase data layer behind its screens.
-- Made the platform multi-tenant at the database level: 13 migrations, 25 tables, row-level security on every one, so no API bug can leak one company's data to another.
+- Made the platform multi-tenant at the database level: 13 migrations, 25 tables, row-level security on every one, so tenant isolation is enforced by the database, not by application code.
 - Built the subscription lifecycle: free-year activation, a renewal engine with 30/14/7/1-day reminders, and automatic lock-out when a period ends.
 - Closed the gaps a launch would have exposed: TOTP multi-factor authentication enforced in the database, a content security policy, rate limiting and a health endpoint.
 - Fixed a race that let two simultaneous requests create the same company twice; a lock row now serialises writes, including direct API and admin writes.
-- Shipped it as a Docker image on Railway with 747 passing tests and a pipeline that gates every pull request on typecheck, lint, tests and build.
+- Shipped it as a Docker image on Railway with 747 passing tests and a pipeline that runs typecheck, lint, tests and build on every pull request.
 - Wrote the architecture notes, the decision log and the deploy runbook the client's team works from.
 
 *Stack: Next.js 15, TypeScript, React, Supabase (Postgres, RLS, Auth), Docker, Railway, Vitest, Playwright*
