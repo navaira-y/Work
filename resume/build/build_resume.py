@@ -69,12 +69,12 @@ AI_LINKS = [
 ]
 
 TITLE = "Full-Stack Engineer  |  TypeScript · React · Next.js · Node.js · PostgreSQL"
-META = "Wah Cantt, Pakistan  |  Open to remote (UTC+5)  |  Available for full-time"
+META = "Wah Cantt, Pakistan  |  Open to remote  |  Available for full-time"
 SUMMARY = (
-    "Full-stack engineer with 4+ years taking web and mobile products from empty repository to "
-    "production, usually as the only engineer. Shipped 20+ client products end to end. Most recently "
-    "took a UAE company-setup platform from a 40-screen prototype to a deployed, multi-tenant product "
-    "in four months, and shipped a retrieval-augmented advisory service alongside it."
+    "Full-stack engineer with 4+ years taking web and mobile products from an empty repo to "
+    "production. Shipped 20+ client products, usually as the only engineer. Most recently took a "
+    "UAE company-setup platform from a 40-screen prototype to a deployed, multi-tenant product in "
+    "four months, and built an AI advisory service for the same client."
 )
 EDUCATION = "BSc Computer Science, COMSATS University, Islamabad, expected January 2027"
 
@@ -94,42 +94,42 @@ SKILLS = [
 
 EXPERIENCE = [
     {"t": "section", "text": "Experience"},
-    {"t": "entry", "bold": "Clause & Code", "rest": " — Full-Stack Developer (Contract)",
-     "right": "Nov 2024 – Nov 2026", "sub": "Remote — UAE-based consultancy"},
+    {"t": "entry", "bold": "Clause & Code,", "rest": " Full-Stack Developer (Contract)",
+     "right": "Nov 2024 – Nov 2026", "sub": "Remote, UAE-based consultancy"},
     {"t": "links", "items": CC_LINKS},
     {"t": "bullet", "text": "Built the consultancy’s production site in React 18 and TypeScript. Its 12-question diagnostic quiz turns a visitor’s answers into a written fix plan. The robot in the hero follows the pointer with its eyes."},
-    {"t": "bullet", "text": "Wrote the prerender pipeline that makes the single-page app readable without JavaScript: per-route HTML with its own title, canonical, Open Graph tags and JSON-LD, plus sitemap.xml, robots.txt and llms.txt."},
-    {"t": "bullet", "text": "Hardened the Node/Express server behind it: input validation, IP rate limiting, 16 KB body caps and security headers."},
-    {"t": "bullet", "text": "Shipped the EN/FR/AR landing page and nine-article blog at ai.clauseandcode.com, with RTL support, a custom i18n layer and 14 FAQ entries published as structured data, working with two other developers."},
+    {"t": "bullet", "text": "Made the single-page app readable without JavaScript: a prerender pipeline that writes per-route HTML with its own title, canonical, Open Graph tags and JSON-LD, plus sitemap.xml, robots.txt and llms.txt."},
+    {"t": "bullet", "text": "The Node/Express server behind it validates input, rate-limits by IP, caps bodies at 16 KB and sets security headers."},
+    {"t": "bullet", "text": "Added the French page, hreflang tags, JSON-LD and llms.txt to ai.clauseandcode.com, one of three contributors to the site."},
     {"t": "bullet", "text": "Joined a client’s sprint cycle to build a React Native (Expo) data-collection screen for their survey app, with code reviews and client demos."},
 
-    {"t": "entry", "bold": "Confidential client",
-     "rest": " — UAE company-setup platform", "right": "2026"},
+    {"t": "entry", "bold": "Confidential client:",
+     "rest": " UAE company-setup platform", "right": "2026"},
 
-    {"t": "subentry", "bold": "Production portal",
-     "rest": " — Jul – Oct 2026, through Clause & Code. The client’s 40-screen prototype, taken to production"},
+    {"t": "subentry", "bold": "Production portal:",
+     "rest": " Jul – Oct 2026, through Clause & Code. The client’s 40-screen prototype, taken to production"},
     {"t": "bullet", "text": "Built the Next.js 15 entry app the prototype needed (email-code signup, session middleware, an activation gate) and the Supabase data layer behind its screens."},
     {"t": "bullet", "text": "Made the platform multi-tenant at the database level: 25 tables with row-level security on every one, so the database enforces tenant isolation."},
     {"t": "bullet", "text": "Implemented the subscription lifecycle: free-year activation, a renewal engine with 30/14/7/1-day reminders, and automatic lock-out when a period ends."},
-    {"t": "bullet", "text": "Closed the security gaps before launch: TOTP multi-factor authentication enforced in the database, a content security policy, rate limiting and a health endpoint."},
+    {"t": "bullet", "text": "Added TOTP multi-factor authentication enforced in the database, a content security policy, rate limiting and a health endpoint before launch."},
     {"t": "bullet", "text": "Fixed a race that let two simultaneous requests create the same company twice; a lock row now serialises writes, including direct API and admin writes."},
-    {"t": "bullet", "text": "Shipped it as a Docker image on Railway with 747 passing tests and a pipeline that runs typecheck, lint, tests and build on every pull request."},
-    {"t": "bullet", "text": "Wrote the architecture notes, the decision log and the deploy runbook the client’s team works from."},
+    {"t": "bullet", "text": "Shipped it as a Docker image on Railway. The test suite went from 406 tests to 747, and the pipeline runs typecheck, lint, tests and build on every pull request."},
+    {"t": "bullet", "text": "Documented the system for the client’s team: architecture notes, a decision log and a deploy runbook."},
     {"t": "stack", "text": PORTAL_STACK},
 
-    {"t": "subentry", "bold": "AI advisory service",
-     "rest": " — retrieval-augmented answers on UAE licensing, deployed behind authentication"},
-    {"t": "bullet", "text": "Deployed it as a Node.js/Express app on a Hostinger VPS: vector search over a UAE licensing knowledge base using Supabase pgvector and Voyage AI embeddings, with Claude generating the answers."},
+    {"t": "subentry", "bold": "AI advisory service:",
+     "rest": " answers UAE licensing questions from a knowledge base"},
+    {"t": "bullet", "text": "Built it as a Node.js/Express app on a Hostinger VPS: vector search with Supabase pgvector and Voyage AI embeddings, and Claude writing the answers."},
     {"t": "stack", "text": ADVISORY_STACK},
 
-    {"t": "subentry", "bold": "Public marketing site",
-     "rest": " — the client’s main acquisition page"},
-    {"t": "bullet", "text": "Built the site and its Express server in the client’s repository: a scroll-driven product walkthrough with a canvas orb, a waitlist and contact flow, and sign-up storage with notification and receipt emails. Hardened it after launch: rate-limited forms, visitor IPs stored only as salted hashes, atomic writes and 79 tests covering the server."},
+    {"t": "subentry", "bold": "Public marketing site:",
+     "rest": " where the client’s customers sign up"},
+    {"t": "bullet", "text": "Built the site and its Express server in the client’s repository: a scroll-driven product walkthrough with a canvas orb, a waitlist and contact flow, and sign-up storage with notification and receipt emails. After launch, added rate limiting on the forms, salted hashes for visitor IPs, atomic writes and 79 tests on the server."},
     {"t": "stack", "text": SITE_STACK},
 
     {"t": "entry", "bold": "Freelance Full-Stack Developer", "rest": "",
      "right": "May 2022 – Dec 2025", "sub": "Remote, for e-commerce, services and corporate clients"},
-    {"t": "bullet", "text": "Delivered 20+ client products end to end as the sole engineer: discovery, database schema, API, authentication, payments and third-party integrations, deployment and post-launch maintenance."},
+    {"t": "bullet", "text": "Delivered 20+ client products as the only engineer on each, from scoping the work with the client through database, API, payments, deployment and the fixes that come after launch."},
     {"t": "bullet", "text": "Built two React Native (Expo) apps from scratch, including a rewards platform where 8+ businesses funded survey and ad campaigns and users redeemed points for cash."},
     {"t": "bullet", "text": "The second was a planner and fitness app with a Node.js/Express backend that syncs data across devices; 80+ early users tested it."},
     {"t": "bullet", "text": "Integrated booking systems, payment gateways and CRM connectors where off-the-shelf tools did not cover the requirement."},
@@ -138,23 +138,23 @@ EXPERIENCE = [
 ]
 
 LAHA = [
-    {"t": "entry", "bold": "Laha Space", "rest": " — production teaching platform, seven-stage vetting pipeline",
+    {"t": "entry", "bold": "Laha Space:", "rest": " production teaching platform with a seven-stage vetting pipeline",
      "right": "2026"},
     {"t": "links", "items": LAHA_LINKS},
-    {"t": "bullet", "text": "Built the platform end to end: public listing and booking, teacher applications with document upload, a browser voice-note recorder for community onboarding and a 31-route admin panel that runs the vetting pipeline."},
-    {"t": "bullet", "text": "Wrote the availability engine that generates bookable slots from each teacher’s weekly hours, drops cancelled bookings and returns a 409 when a slot is taken mid-checkout."},
+    {"t": "bullet", "text": "Built the whole platform: public listing and booking, teacher applications with document upload, a browser voice-note recorder for community onboarding and a 31-route admin panel that runs the vetting pipeline."},
+    {"t": "bullet", "text": "The availability engine generates bookable slots from each teacher’s weekly hours, drops cancelled bookings and returns a 409 when a slot is taken mid-checkout."},
     {"t": "bullet", "text": "Hardened it for production: Postgres-backed sessions, Helmet, three rate limiters, admin-only media routes and four transactional email flows."},
     {"t": "bullet", "text": "Server-rendered with no client framework, so booking stays fast on mobile."},
     {"t": "stack", "text": "Stack: Node.js, Express, EJS, PostgreSQL, Supabase, Resend"},
 ]
 
 OTHER_PROJECTS = [
-    {"t": "entry", "bold": "ISHUB Expert League", "rest": " — sealed-bid platform for a UAE expert network",
+    {"t": "entry", "bold": "ISHUB Expert League:", "rest": " sealed-bid platform for a UAE expert network",
      "right": "2026"},
     {"t": "links", "items": ISHUB_LINKS},
     {"t": "note", "text": "Internal tool, not publicly deployed"},
     {"t": "bullet", "text": "Built a sealed-bid workflow where admins create projects, assign vetted experts and collect one bid per expert inside a price band; experts see only their own assignments."},
-    {"t": "bullet", "text": "Implemented JWT authentication with role-scoped middleware, bcrypt hashing, one-bid-per-project upserts and automated emails across 18 endpoints."},
+    {"t": "bullet", "text": "Implemented JWT authentication with role-scoped middleware, bcrypt hashing and one-bid-per-project upserts; 18 endpoints in all, with automated emails."},
     {"t": "stack", "text": "Stack: React, Node.js, Express, PostgreSQL, JWT"},
 ]
 
