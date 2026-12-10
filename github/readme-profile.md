@@ -1,6 +1,6 @@
 ## Navaira Y
 
-Full-stack engineer. I build apps, platforms and the solutions behind them — React Native included. Empty repo in, live product out.
+Full-stack engineer. I build apps, web apps, websites, platforms and the solutions behind them — React Native included. Empty repo in, live product out..
 
 - 4+ years of production work, most of it as the only engineer on the project
 - Open to UAE or remote roles

@@ -14,7 +14,7 @@ For each: **Settings → General → Danger Zone → Change visibility → Make 
 
 On your profile, click **Edit profile**.
 
-- **Bio:** `I build apps, platforms and the solutions behind them — React Native included. Empty repo in, live product out. Open to UAE or remote roles.`
+- **Bio:** `I build apps, web apps, websites, platforms and the solutions behind them — React Native included. Empty repo in, live product out. Open to UAE or remote.`
 - **Location:** leave empty.
 - **Website:** leave empty.
 
