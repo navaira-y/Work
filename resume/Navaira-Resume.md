@@ -19,15 +19,15 @@ Full-stack engineer with 4+ years taking web and mobile products from empty repo
 
 [clauseandcode.com](https://clauseandcode.com) · [ai.clauseandcode.com](https://ai.clauseandcode.com)
 
-- Built the consultancy’s production site in React 18 and TypeScript. Its 12-question diagnostic quiz turns a visitor’s answers into a written fix plan, and the robot in the hero follows the pointer with its eyes.
+- Built the consultancy’s production site in React 18 and TypeScript. Its 12-question diagnostic quiz turns a visitor’s answers into a written fix plan. The robot in the hero follows the pointer with its eyes.
 - Wrote the prerender pipeline that makes the single-page app readable without JavaScript: per-route HTML with its own title, canonical, Open Graph tags and JSON-LD, plus sitemap.xml, robots.txt and llms.txt.
 - Hardened the Node/Express server behind it: input validation, IP rate limiting, 16 KB body caps and security headers.
 - Shipped the EN/FR/AR landing page and nine-article blog at ai.clauseandcode.com, with RTL support, a custom i18n layer and 14 FAQ entries published as structured data, working with two other developers.
 - Joined a client’s sprint cycle to build a React Native (Expo) data-collection screen for their survey app, with code reviews and client demos.
-### **Confidential client** — UAE company-setup platform (through Clause & Code)  
-*Jul – Oct 2026*
+### **Confidential client** — UAE company-setup platform  
+*2026*
 
-**Production portal** — a 40-screen front-end prototype from the client’s team, taken to a deployed product
+**Production portal** — Jul – Oct 2026, through Clause & Code. The client’s 40-screen prototype, taken to production
 
 - Built the Next.js 15 entry app the prototype needed (email-code signup, session middleware, an activation gate) and the Supabase data layer behind its screens.
 - Made the platform multi-tenant at the database level: 25 tables with row-level security on every one, so the database enforces tenant isolation.
